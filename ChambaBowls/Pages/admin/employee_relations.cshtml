@@ -1,0 +1,156 @@
+﻿@page
+@model ChambaBowls.Pages.admin.employee_relationsModel
+@{
+    ViewBag.Title = "Employee Relation";
+}
+
+<h2 class="mb-4">Employee Relations</h2>
+
+<!-- Search and Filter -->
+<form method="get" class="row mb-3">
+    <div class="col-md-6">
+        <input type="text" name="search" value="@Model.SearchTerm" class="form-control" placeholder="Search by employee email" />
+    </div>
+    <div class="col-md-3">
+        <input type="month" name="month" value="@Model.SelectedMonth?.ToString("yyyy-MM")" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Apply</button>
+    </div>
+</form>
+
+<!-- Attendance & Relations Overview -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-secondary text-white">
+        Attendance & Relations Overview
+    </div>
+    <div class="card-body">
+        <table class="table table-striped table-sm">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Job Title</th>
+                    <th>Present Days</th>
+                    <th>Absent Days</th>
+                    <th>Late Count</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in Model.RelationRecords)
+                {
+                    <tr>
+                        <td>@record.Email</td>
+                        <td>@record.JobTitle</td>
+                        <td>@record.PresentCount</td>
+                        <td>@record.AbsentCount</td>
+                        <td>@record.LateCount</td>
+                        <td>
+                            @if (record.LateCount >= 3)
+                            {
+                                <span class="badge bg-danger">IR Case</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Normal</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-page="employee_relations_ir" asp-route-id="@record.UserId" class="btn btn-sm btn-danger">File IR</a>
+                            <a asp-page="employee_relations_notes" asp-route-id="@record.UserId" class="btn btn-sm btn-info">Add Note</a>
+                            <a asp-page="employee_profile" asp-route-id="@record.UserId" class="btn btn-sm btn-secondary">View Profile</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Side-by-Side History -->
+<div class="row">
+    <!-- Incident Reports -->
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                Incident Reports
+            </div>
+            <div class="card-body">
+                @if (Model.DisciplinaryRecords != null && Model.DisciplinaryRecords.Any())
+                {
+                    <table class="table table-bordered table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Email</th>
+                                <th>Case Type</th>
+                                <th>Description</th>
+                                <th>Outcome</th>
+                                <th>Filed By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var caseRecord in Model.DisciplinaryRecords)
+                            {
+                                <tr>
+                                    <td>@caseRecord.DateFiled.ToShortDateString()</td>
+                                    <td>@caseRecord.Email</td>
+                                    <td>@caseRecord.CaseType</td>
+                                    <td>@caseRecord.Description</td>
+                                    <td>@caseRecord.Outcome</td>
+                                    <td>@caseRecord.FiledBy</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p class="text-muted">No incident reports filed.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Notes -->
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                Employee Notes
+            </div>
+            <div class="card-body">
+                @if (Model.EmployeeNotes != null && Model.EmployeeNotes.Any())
+                {
+                    <table class="table table-bordered table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Email</th>
+                                <th>Note Type</th>
+                                <th>Content</th>
+                                <th>Filed By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var note in Model.EmployeeNotes)
+                            {
+                                <tr>
+                                    <td>@note.DateFiled.ToShortDateString()</td>
+                                    <td>@note.Email</td>
+                                    <td>@note.NoteType</td>
+                                    <td>@note.Content</td>
+                                    <td>@note.FiledBy</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p class="text-muted">No notes recorded.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

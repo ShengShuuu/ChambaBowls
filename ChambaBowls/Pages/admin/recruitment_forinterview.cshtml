@@ -1,0 +1,60 @@
+﻿@page
+@model ChambaBowls.Pages.admin.RecruitmentForInterviewModel
+@{
+    ViewData["Title"] = "For Interview Applicants";
+}
+
+<h2>For Interview Applicants</h2>
+
+<!-- Back Button -->
+<a asp-page="/admin/recruitment" class="btn btn-secondary mb-3">← Back to Recruitment</a>
+
+@if (!Model.ForInterviewApplicants.Any())
+{
+    <p>No applicants currently in 'For Interview' status.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Position</th>
+                <th>Date Applied</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var app in Model.ForInterviewApplicants)
+            {
+                <tr>
+                    <td>@app.FullName</td>
+                    <td>@app.Email</td>
+                    <td>@app.RecruitmentPost?.JobTitle</td>
+                    <td>@app.DateApplied.ToString("MM/dd/yyyy")</td>
+                    <td>
+                        <!-- Custom Email Form -->
+                        <form method="post" asp-page-handler="SendEmail" class="mb-2">
+                            <input type="hidden" name="id" value="@app.Id" />
+                            <textarea name="CustomEmailBody" class="form-control mb-1" placeholder="Write your email here..." rows="4"></textarea>
+                            <button type="submit" class="btn btn-sm btn-primary">Send Email</button>
+                        </form>
+
+                        <!-- Pass/Hire -->
+                        <form method="post" asp-page-handler="Pass" class="d-inline mb-1">
+                            <input type="hidden" name="id" value="@app.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">Pass / Hire</button>
+                        </form>
+
+                        <!-- Reject -->
+                        <form method="post" asp-page-handler="Reject" class="d-inline mb-1">
+                            <input type="hidden" name="id" value="@app.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

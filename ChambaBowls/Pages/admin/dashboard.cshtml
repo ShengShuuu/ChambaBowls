@@ -1,0 +1,61 @@
+﻿@page
+@model ChambaBowls.Pages.admin.dashboardModel
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+
+
+<!-- 🔹 Stat Boxes -->
+<div class="row g-4">
+    @* Each box styled for quick scanning *@
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body">
+                <h6><i class="bi bi-person-fill me-1 text-primary"></i> Employees</h6>
+                <h3>@Model.TotalEmployees</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body">
+                <h6><i class="bi bi-briefcase-fill me-1 text-success"></i> Job Posts</h6>
+                <h3>@Model.OpenJobPosts</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body">
+                <h6><i class="bi bi-file-earmark-text-fill me-1 text-warning"></i> Applications</h6>
+                <h3>@Model.TotalApplications</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body">
+                <h6><i class="bi bi-calendar-x-fill me-1 text-orange"></i> Leaves</h6>
+                <h3>@Model.PendingLeaveRequests</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body">
+                <h6><i class="bi bi-check2-square me-1 text-success"></i> Present</h6>
+                <h3>@Model.PresentToday</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body">
+                <h6><i class="bi bi-x-square-fill me-1 text-danger"></i> Absent</h6>
+                <h3>@Model.AbsentToday</h3>
+            </div>
+        </div>
+    </div>
+</div>
+

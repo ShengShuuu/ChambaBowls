@@ -1,0 +1,65 @@
+﻿@page
+@model ChambaBowls.Pages.admin.employeeModel
+@{
+    ViewBag.Title = "Employees";
+}
+
+<h2>Employee List</h2>
+
+<!-- Search and Filter -->
+<form method="get" class="row mb-3">
+    <div class="col-md-6">
+        <input type="text" name="search" value="@Model.SearchTerm" class="form-control" placeholder="Search by email or role" />
+    </div>
+    <div class="col-md-4">
+        <select name="jobTitle" class="form-select">
+            <option value="">-- Filter by Job Title --</option>
+            @foreach (var title in Model.JobTitles)
+            {
+                <option value="@title" selected="@(Model.SelectedJobTitle == title)">
+                    @title
+                </option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Apply</button>
+    </div>
+</form>
+
+<!-- Employee Table -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>System Role</th>
+            <th>Job Title</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.PagedUsers)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.SystemRole</td>
+                <td>@user.JobTitle</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination Controls -->
+<nav aria-label="Employee pagination">
+    <ul class="pagination">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                <a class="page-link"
+                   asp-page="employee"
+                   asp-route-search="@Model.SearchTerm"
+                   asp-route-jobTitle="@Model.SelectedJobTitle"
+                   asp-route-page="@i">@i</a>
+            </li>
+        }
+    </ul>
+</nav>

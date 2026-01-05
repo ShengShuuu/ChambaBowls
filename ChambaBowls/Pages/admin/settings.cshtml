@@ -1,0 +1,75 @@
+﻿@page
+@model ChambaBowls.Pages.admin.SettingsModel
+@{
+    ViewBag.Title = "Settings";
+}
+
+<h2>HR Settings</h2>
+
+<div class="row">
+    <!-- Admin Password Change -->
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header"><strong>Admin Password</strong></div>
+            <div class="card-body">
+                <form method="post" asp-page-handler="ChangePassword">
+                    <div class="mb-3">
+                        <label class="form-label">Select User</label>
+                        <select name="userId" class="form-select">
+                            @foreach (var user in Model.Users)
+                            {
+                                <option value="@user.Id">@user.Email</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" name="newPassword" class="form-control" placeholder="New Password" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backup & Restore -->
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header"><strong>Backup & Restore</strong></div>
+            <div class="card-body">
+                <form method="post" asp-page-handler="Backup">
+                    <button type="submit" class="btn btn-success mb-3">Generate Backup</button>
+                </form>
+
+                <form method="post" asp-page-handler="Restore" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Upload Backup to Restore</label>
+                        <input type="file" name="backupFile" class="form-control" accept=".bak" required />
+                    </div>
+                    <button type="submit" class="btn btn-warning">Restore Database</button>
+                </form>
+
+                @if (Model.BackupFiles.Any())
+                {
+                    <div class="mt-3">
+                        <h6>Existing Backups</h6>
+                        <ul>
+                            @foreach (var file in Model.BackupFiles)
+                            {
+                                <li>@file</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}

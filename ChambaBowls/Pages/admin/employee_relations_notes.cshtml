@@ -1,0 +1,57 @@
+﻿@page "{id:int}"
+@model ChambaBowls.Pages.admin.employee_relations_notesModel
+@{
+    ViewBag.Title = "Employee Notes";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h4>Add Employee Note</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" asp-for="NewNote.UserId" />
+
+                    <!-- Employee Info -->
+                    <div class="mb-3">
+                        <label class="form-label">Employee Email</label>
+                        <input asp-for="NewNote.Email" class="form-control" readonly />
+                    </div>
+
+                    <!-- Note Type -->
+                    <div class="mb-3">
+                        <label asp-for="NewNote.NoteType" class="form-label">Note Type</label>
+                        <select asp-for="NewNote.NoteType" class="form-select">
+                            <option value="">-- Select Type --</option>
+                            <option value="Commendation">Commendation</option>
+                            <option value="General Note">General Note</option>
+                            <option value="Performance Feedback">Performance Feedback</option>
+                        </select>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="mb-3">
+                        <label asp-for="NewNote.Content" class="form-label">Note Content</label>
+                        <textarea asp-for="NewNote.Content" class="form-control" rows="4" placeholder="Write your note here..."></textarea>
+                    </div>
+
+                    <!-- Filed By -->
+                    <div class="mb-3">
+                        <label asp-for="NewNote.FiledBy" class="form-label">Filed By</label>
+                        <input asp-for="NewNote.FiledBy" class="form-control" placeholder="HR Assistant / Manager" />
+                    </div>
+
+                    <!-- Date Filed -->
+                    <div class="mb-3">
+                        <label asp-for="NewNote.DateFiled" class="form-label">Date Filed</label>
+                        <input asp-for="NewNote.DateFiled" class="form-control" type="date" />
+                    </div>
+
+                    <button type="submit" class="btn btn-info w-100">Save Note</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

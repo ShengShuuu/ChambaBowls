@@ -1,0 +1,76 @@
+﻿@page
+@model ChambaBowls.Pages.loginModel
+@{
+    ViewData["Title"] = "Login";
+}
+<link rel="stylesheet" href="~/css/landing_page/login.css" asp-append-version="true" />
+
+<div class="login-wrapper">
+    <div class="login-container">
+        <!-- Left Column: Header -->
+        <div class="login-header">
+            <h1>ChambaBowls Portal</h1>
+            <p>Together in Service. Growing as One.</p>
+            <div class="header-decoration"></div>
+        </div>
+
+        <!-- Right Column: Form -->
+        <div class="login-form">
+            <form method="post">
+                <!-- Email -->
+                <div class="form-group">
+                    <label asp-for="Email">Email</label>
+                    <input asp-for="Email"
+                           type="email"
+                           placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="error-message"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label asp-for="Password">Password</label>
+                    <input asp-for="Password"
+                           type="password"
+                           id="passwordInput"
+                           autocomplete="current-password"
+                           placeholder="Enter your password" />
+
+                    <div class="checkbox-wrapper">
+                        <label for="showPasswordCheck">Show Password</label>
+                        <input type="checkbox" id="showPasswordCheck">
+                    </div>
+                    <span asp-validation-for="Password" class="error-message"></span>
+                </div>
+
+                <!-- Error Message -->
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert-danger">
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                <!-- Login Button -->
+                <button type="submit" class="btn-login">
+                    Login
+                </button>
+
+                <!-- Forgot Password Link -->
+                <div class="forgot-password">
+                    <a asp-page="/forgot_password">Forgot Password?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const passwordInput = document.getElementById("passwordInput");
+        const showPasswordCheck = document.getElementById("showPasswordCheck");
+
+        showPasswordCheck.addEventListener("change", function() {
+            passwordInput.type = this.checked ? "text" : "password";
+        });
+    });
+</script>

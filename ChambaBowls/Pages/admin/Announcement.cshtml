@@ -1,0 +1,85 @@
+﻿@page
+@model ChambaBowls.Pages.Admin.AnnouncementModel
+@{
+    ViewData["Title"] = "Announcements";
+}
+
+<h2>Announcement</h2>
+
+<form method="post" class="card p-3 mb-4">
+    <input type="hidden" asp-for="Announcement.Id" />
+
+    <div class="mb-2">
+        <label>Title</label>
+        <input asp-for="Announcement.Title" class="form-control" required />
+        <span asp-validation-for="Announcement.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Description</label>
+        <textarea asp-for="Announcement.Description" class="form-control"></textarea>
+        <span asp-validation-for="Announcement.Description" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label>Start Date</label>
+            <input asp-for="Announcement.StartDate" type="date" class="form-control"
+                   value="@(Model.Announcement.StartDate.ToString("yyyy-MM-dd"))" required />
+            <span asp-validation-for="Announcement.StartDate" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label>End Date (optional)</label>
+            <input asp-for="Announcement.EndDate" type="date" class="form-control"
+                   value="@(Model.Announcement.EndDate?.ToString("yyyy-MM-dd") ?? "")" />
+            <span asp-validation-for="Announcement.EndDate" class="text-danger"></span>
+        </div>
+    </div>
+
+    <button class="btn btn-primary mt-3">
+        @(Model.Announcement.Id == 0 ? "Save Announcement" : "Update Announcement")
+    </button>
+</form>
+
+<h4>Existing Announcements</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model.Announcements)
+        {
+            <tr>
+                <td>@a.Title</td>
+                <td>
+                    @a.StartDate.ToShortDateString()
+                    @(a.EndDate.HasValue ? " - " + a.EndDate.Value.ToShortDateString() : "")
+                </td>
+                <td>
+                    <!-- Edit as link -->
+                    <a class="btn btn-warning btn-sm"
+                       asp-page-handler="Edit"
+                       asp-route-id="@a.Id">
+                        Edit
+                    </a>
+
+                    <!-- Delete stays as POST form -->
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@a.Id"
+                          class="d-inline"
+                          onsubmit="return confirm('Are you sure you want to delete this announcement?');">
+                        <button class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

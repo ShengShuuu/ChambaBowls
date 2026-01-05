@@ -1,0 +1,132 @@
+﻿@page
+@model ChambaBowls.Pages.applyModel
+@{
+    ViewData["Title"] = "Apply";
+}
+
+<link rel="stylesheet" href="~/css/landing_page/apply.css" asp-append-version="true" />
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div id="successOverlay" class="overlay">
+        <div class="overlay-card">
+            <div class="overlay-icon">✓</div>
+            <h3>Application Sent</h3>
+            <p>@TempData["SuccessMessage"]</p>
+            <button class="btn-outline" onclick="closeOverlay()">Continue</button>
+        </div>
+    </div>
+}
+
+<header class="page-header">
+    <h1>Job Openings</h1>
+    <p>Apply kana baka sakalin kita.</p>
+</header>
+
+@foreach (var post in Model.OpenPosts)
+{
+    <section class="job-card">
+        <div class="job-header">
+            <div>
+                <h2>@post.JobTitle</h2>
+                <span class="job-date">
+                    Posted @post.DatePosted.ToString("MMM dd, yyyy")
+                </span>
+            </div>
+            <span class="status">Open</span>
+        </div>
+
+        <div class="job-body">
+            <p class="job-description">@post.Description</p>
+
+            @if (!string.IsNullOrEmpty(post.Responsibilities))
+            {
+                <div class="job-section">
+                    <h4>Responsibilities</h4>
+                    <ul>
+                        @foreach (var item in post.Responsibilities.Split('\n'))
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(post.Qualifications))
+            {
+                <div class="job-section">
+                    <h4>Qualifications</h4>
+                    <ul>
+                        @foreach (var item in post.Qualifications.Split('\n'))
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(post.Benefits))
+            {
+                <div class="job-section">
+                    <h4>Benefits</h4>
+                    <ul>
+                        @foreach (var item in post.Benefits.Split('\n'))
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <div class="apply-box">
+                <h3>Apply for this position</h3>
+
+                <form method="post"
+                      asp-page-handler="SubmitApplication"
+                      enctype="multipart/form-data"
+                      class="application-form">
+
+                    <input type="hidden" name="postId" value="@post.Id" />
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Full Name</label>
+                            <input type="text" name="FullName" placeholder="Your full name" required />
+                        </div>
+
+                        <div class="form-field">
+                            <label>Email Address</label>
+                            <input type="email" name="Email" placeholder="you@email.com" required />
+                        </div>
+
+                        <div class="form-field">
+                            <label>Upload Resume</label>
+                            <input type="file"
+                                   name="Resume"
+                                   accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                                   required />
+                            <small>PDF, Word, JPG or PNG</small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-outline">
+                            Submit Application
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script>
+        function closeOverlay() {
+            const overlay = document.getElementById('successOverlay');
+            if (overlay) overlay.remove();
+        }
+
+        setTimeout(closeOverlay, 2000);
+    </script>
+}

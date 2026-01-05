@@ -1,0 +1,132 @@
+﻿@page
+@model ChambaBowls.Pages.contact_usModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<link rel="stylesheet" href="~/css/landing_page/contact_us.css" asp-append-version="true" />
+
+<header class="contact-header">
+    <h1>Let’s talk</h1>
+    <p>
+        Have a question or message? We’re always happy to hear from you.
+    </p>
+</header>
+
+<section class="contact-wrapper">
+
+    <!-- LEFT -->
+    <div class="contact-info">
+        <h2>Contact Information</h2>
+
+        <div class="info-item">
+            <span class="info-label">📍 Address</span>
+            <span class="info-value">Maginhawa, Quezon City</span>
+        </div>
+
+        <div class="info-item">
+            <span class="info-label">📞 Phone</span>
+            <span class="info-value">0926 528 4754</span>
+        </div>
+
+        <div class="info-item">
+            <span class="info-label">✉️ Email</span>
+            <span class="info-value">ChambaBowls@gmail.com</span>
+        </div>
+
+        <!-- MINI MAP CARD -->
+        <div class="mini-map">
+            <div class="map-pin">📍</div>
+            <div class="map-text">
+                <strong>Maginhawa Area</strong>
+                <span>Quezon City, Philippines</span>
+            </div>
+        </div>
+
+        <p class="info-note">
+            We usually reply within 24 hours during business days.
+        </p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="contact-form-card">
+        <h2>Send us a message</h2>
+        <p class="form-guide">
+            You’re just one message away from us.
+        </p>
+
+        <form method="post" class="contact-form">
+            <div class="form-field">
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your full name" required />
+                <span class="focus-hint">You’re typing your name</span>
+            </div>
+
+            <div class="form-field">
+                <label>Email Address</label>
+                <input type="email" placeholder="you@email.com" required />
+                <span class="focus-hint">We’ll reply to this email</span>
+            </div>
+
+            <div class="form-field">
+                <label>Message</label>
+                <textarea rows="4" placeholder="Tell us how we can help you" required></textarea>
+                <span class="focus-hint">Write your message here</span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-outline">
+                    Send Message
+                </button>
+            </div>
+        </form>
+    </div>
+
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            How fast do you respond?
+            <span>+</span>
+        </button>
+        <div class="faq-answer">
+            We usually respond within 24 hours on business days.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Can I visit your store?
+            <span>+</span>
+        </button>
+        <div class="faq-answer">
+            Yes! We’re located around Maginhawa, Quezon City.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Do you accept partnership inquiries?
+            <span>+</span>
+        </button>
+        <div class="faq-answer">
+            Absolutely. Just send us a message and we’ll discuss it with you.
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+}

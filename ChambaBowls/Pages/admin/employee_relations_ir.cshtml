@@ -1,0 +1,64 @@
+﻿@page "{id:int}"
+@model ChambaBowls.Pages.admin.employee_relations_irModel
+@{
+    ViewBag.Title = "File Incident Report";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4>File Incident Report</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" asp-for="NewIR.UserId" />
+
+                    <!-- Employee Info -->
+                    <div class="mb-3">
+                        <label class="form-label">Employee Email</label>
+                        <input asp-for="NewIR.Email" class="form-control" readonly />
+                    </div>
+
+                    <!-- Case Type -->
+                    <div class="mb-3">
+                        <label asp-for="NewIR.CaseType" class="form-label">Case Type</label>
+                        <select asp-for="NewIR.CaseType" class="form-select">
+                            <option value="">-- Select Case Type --</option>
+                            <option value="Lateness">Lateness</option>
+                            <option value="Absenteeism">Absenteeism</option>
+                            <option value="Misconduct">Misconduct</option>
+                            <option value="Performance Issue">Performance Issue</option>
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label asp-for="NewIR.Description" class="form-label">Description</label>
+                        <textarea asp-for="NewIR.Description" class="form-control" rows="4"></textarea>
+                    </div>
+
+                    <!-- Outcome -->
+                    <div class="mb-3">
+                        <label asp-for="NewIR.Outcome" class="form-label">Outcome / Resolution</label>
+                        <textarea asp-for="NewIR.Outcome" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <!-- Filed By -->
+                    <div class="mb-3">
+                        <label asp-for="NewIR.FiledBy" class="form-label">Filed By</label>
+                        <input asp-for="NewIR.FiledBy" class="form-control" />
+                    </div>
+
+                    <!-- Date Filed -->
+                    <div class="mb-3">
+                        <label asp-for="NewIR.DateFiled" class="form-label">Date Filed</label>
+                        <input asp-for="NewIR.DateFiled" class="form-control" type="date" />
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100">Submit IR</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,100 @@
+﻿@page
+@model ChambaBowls.Pages.admin.leaveModel
+@{
+    ViewBag.Title = "Leave";
+}
+
+<h2>Leave Requests</h2>
+
+<!-- Search and Filter -->
+<form method="get" class="row mb-3">
+    <div class="col-md-6">
+        <input type="text" name="search" value="@Model.SearchTerm" class="form-control" placeholder="Search by employee email" />
+    </div>
+    <div class="col-md-4">
+        <select name="status" class="form-select">
+            <option value="">-- Filter by Status --</option>
+            @foreach (var status in Model.StatusOptions)
+            {
+                <option value="@status" selected="@(Model.SelectedStatus == status)">
+                    @status
+                </option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Apply</button>
+    </div>
+</form>
+
+<!-- Leave Table -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Job Title</th>
+            <th>Leave Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var leave in Model.PagedLeaves)
+        {
+            <tr>
+                <td>@leave.User.Email</td>
+                <td>@leave.User.JobTitle</td>
+                <td>@leave.LeaveType</td>
+                <td>@leave.StartDate.ToString("MM/dd/yyyy")</td>
+                <td>@leave.EndDate.ToString("MM/dd/yyyy")</td>
+                <td>
+                    @if (leave.Status == "Pending")
+                    {
+                        <span class="badge bg-warning">Pending</span>
+                    }
+                    else if (leave.Status == "Approved")
+                    {
+                        <span class="badge bg-success">Approved</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Rejected</span>
+                    }
+                </td>
+                <td>
+                    @if (leave.Status == "Pending")
+                    {
+                        <form method="post" asp-page-handler="Approve" asp-route-id="@leave.Id" class="d-inline">
+                            <button type="submit" class="btn btn-success btn-sm">Accept</button>
+                        </form>
+                        <form method="post" asp-page-handler="Reject" asp-route-id="@leave.Id" class="d-inline ms-1">
+                            <button type="submit" class="btn btn-danger btn-sm">Deny</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Processed</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination Controls -->
+<nav aria-label="Leave pagination">
+    <ul class="pagination">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                <a class="page-link"
+                   asp-page="leave"
+                   asp-route-search="@Model.SearchTerm"
+                   asp-route-status="@Model.SelectedStatus"
+                   asp-route-page="@i">@i</a>
+            </li>
+        }
+    </ul>
+</nav>

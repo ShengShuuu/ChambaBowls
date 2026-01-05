@@ -1,0 +1,73 @@
+﻿@page
+@model ChambaBowls.Pages.user.user_profileModel
+
+<h2>My Profile</h2>
+
+<!-- Profile Information -->
+<div class="card mb-4">
+    <div class="card-header"><strong>Profile Information</strong></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr>
+                <th>Email</th>
+                <td>@Model.User.Email</td>
+            </tr>
+            <tr>
+                <th>Job Title</th>
+                <td>@Model.User.JobTitle</td>
+            </tr>
+            <tr>
+                <th>System Role</th>
+                <td>@Model.User.SystemRole</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- Update Personal Details -->
+<div class="card mb-4">
+    <div class="card-header"><strong>Update Personal Details</strong></div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="UpdateDetails">
+            <div class="mb-3">
+                <input type="text" name="JobTitle" class="form-control" value="@Model.User.JobTitle" placeholder="Job Title" />
+            </div>
+            <div class="mb-3">
+                <input type="text" name="PhoneNumber" class="form-control" value="@Model.User.PhoneNumber" placeholder="Phone Number" />
+            </div>
+            <div class="mb-3">
+                <input type="text" name="Address" class="form-control" value="@Model.User.Address" placeholder="Address" />
+            </div>
+            <button type="submit" class="btn btn-primary">Update Details</button>
+        </form>
+    </div>
+</div>
+
+<!-- Change Password -->
+<div class="card mb-4">
+    <div class="card-header"><strong>Change Password</strong></div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="ChangePassword">
+            <div class="mb-3">
+                <input type="password" name="CurrentPassword" class="form-control" placeholder="Current Password" required />
+            </div>
+            <div class="mb-3">
+                <input type="password" name="NewPassword" class="form-control" placeholder="New Password" required />
+            </div>
+            <div class="mb-3">
+                <input type="password" name="ConfirmPassword" class="form-control" placeholder="Confirm New Password" required />
+            </div>
+            <button type="submit" class="btn btn-warning">Change Password</button>
+        </form>
+    </div>
+</div>
+
+<!-- Request Reset Instructions -->
+<div class="card mt-4">
+    <div class="card-header"><strong>Password Reset</strong></div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="RequestReset">
+            <button type="submit" class="btn btn-secondary">Send Reset Instructions</button>
+        </form>
+    </div>
+</div>

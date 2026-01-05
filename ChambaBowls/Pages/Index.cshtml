@@ -1,0 +1,114 @@
+﻿@page
+@model ChambaBowls.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<link rel="stylesheet" href="~/css/landing_page/landing.css" />
+
+<div class="hero d-flex align-items-center text-center text-white mb-5">
+    <div class="hero-3d container">
+        <h1 class="fw-bold display-4 hero-title">
+            Serve Great Food. Build a Great Career.
+        </h1>
+        <p class="lead mb-4 hero-text">
+            Apply for open positions and grow with the ChambaBowls team.
+        </p>
+
+        <a class="hero-btn apply-btn" asp-page="/apply">Apply Now</a>
+        <a class="hero-btn login-btn" asp-page="/login">Login</a>
+
+        
+    </div>
+</div>
+
+<div class="container my-5" id="our-team">
+    <h2 class="text-center mb-5">Our Team</h2>
+    <!-- Kitchen Crew -->
+    <div class="team-card row align-items-center mb-5 bg-light p-4 rounded">
+        <div class="col-md-4">
+            <img src="/images/kitchen.jpg" class="img-fluid rounded team-img" alt="Kitchen Crew">
+        </div>
+        <div class="col-md-8">
+            <h5>Kitchen Crew</h5>
+            <p>Our kitchen crew are the heart of ChambaBowls...</p>
+        </div>
+    </div>
+    <!-- Dining Crew -->
+    <div class="team-card row align-items-center mb-5 flex-md-row-reverse p-4 rounded" style="background-color:#ffffff;">
+        <div class="col-md-4">
+            <img src="/images/dining.png" class="img-fluid rounded team-img" alt="Dining Crew">
+        </div>
+        <div class="col-md-8">
+            <h5>Dining Crew</h5>
+            <p>Our dining crew provide a welcoming and professional environment...</p>
+        </div>
+    </div>
+    <!-- Maintenance Crew -->
+    <div class="team-card row align-items-center mb-5 bg-light p-4 rounded">
+        <div class="col-md-4">
+            <img src="/images/maintenance.jpg" class="img-fluid rounded team-img" alt="Maintenance Crew">
+        </div>
+        <div class="col-md-8">
+            <h5>Maintenance crew</h5>
+            <p>Our maintenance crew ensure ChambaBowls operates safely...</p>
+        </div>
+    </div>
+    <!-- Human Resources -->
+    <div class="team-card row align-items-center mb-5 flex-md-row-reverse p-4 rounded" style="background-color:#ffffff;">
+        <div class="col-md-4">
+            <img src="/images/hr.jpg" class="img-fluid rounded team-img" alt="Human Resources">
+        </div>
+        <div class="col-md-8">
+            <h5>Human Resources</h5>
+            <p>Our HR team manages recruitment, employee relations, and professional development...</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // ===== TEAM CARD FADE =====
+        const cards = document.querySelectorAll('.team-card');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('fade-in'); });
+        }, { threshold: 0.1 });
+        cards.forEach(card => observer.observe(card));
+
+        // ===== HERO 3D TILT + CTA MAGNET + PARALLAX =====
+        const heroCard = document.querySelector('.hero-3d');
+        const buttons = document.querySelectorAll('.hero-btn');
+
+        if(heroCard){
+            document.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth/2 - e.clientX)/35;
+                const y = (window.innerHeight/2 - e.clientY)/35;
+                heroCard.style.transform = `rotateX(${y}deg) rotateY(${-x}deg) translateY(-10px)`;
+
+                // CTA magnet effect
+                buttons.forEach(btn => {
+                    const rect = btn.getBoundingClientRect();
+                    const btnX = rect.left + rect.width/2;
+                    const btnY = rect.top + rect.height/2;
+                    const dx = e.clientX - btnX;
+                    const dy = e.clientY - btnY;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < 120) btn.style.transform = `translate(${dx*0.15}px, ${dy*0.15}px) scale(1.05)`;
+                    else btn.style.transform = '';
+                });
+            });
+
+            document.addEventListener('mouseleave', () => {
+                heroCard.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+                buttons.forEach(btn => btn.style.transform='');
+            });
+        }
+
+        // ===== PARALLAX BACKGROUND =====
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const hero = document.querySelector('.hero');
+            if(hero) hero.style.backgroundPosition = `center ${scrolled*0.3}px`;
+        });
+    </script>
+}

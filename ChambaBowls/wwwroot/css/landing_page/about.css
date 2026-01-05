@@ -1,0 +1,305 @@
+﻿:root {
+    --accent: #CC7343;
+    --bg: #F9FAFB;
+    --card: #FFFFFF;
+    --text: #111827;
+    --muted: #6B7280;
+    --border: rgba(204, 115, 67, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* CONTAINER */
+.about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+}
+
+/* HEADER */
+.about-header {
+    margin-bottom: 3rem;
+    max-width: 600px;
+}
+
+    .about-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: .5rem;
+    }
+
+    .about-header p {
+        color: var(--muted);
+        font-size: .95rem;
+    }
+
+/* SECTION CARD */
+.section-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 15px 35px rgba(0,0,0,.05);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp .6s forwards;
+    transition: transform .2s ease;
+}
+
+    .section-card:hover {
+        transform: translateY(-4px);
+    }
+
+    /* HIGHLIGHT SECTION */
+    .section-card.highlight {
+        background: #FCFCFD;
+        border-left: 4px solid var(--accent);
+    }
+
+/* HEADER INSIDE CARD */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+    .section-header h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    .section-header .icon {
+        font-size: 1.3rem;
+    }
+
+/* CONTENT */
+.section-card p,
+.section-card li {
+    font-size: .95rem;
+    color: var(--text);
+}
+
+.section-card ul {
+    padding-left: 1.25rem;
+}
+
+.section-card li {
+    margin-bottom: .4rem;
+}
+
+/* ANIMATION */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .about-header h1 {
+        font-size: 1.7rem;
+    }
+
+    .section-card {
+        padding: 1.5rem;
+    }
+}
+
+
+/* ===================== ORG CHART ===================== */
+.org-chart-section h2 {
+    font-size: 2em;
+    color: #d35400;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Main tree container */
+.org-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+/* Levels (CEO, Managers, etc.) */
+.org-level {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+    /* Vertical line connector */
+    .org-level.ceo::after,
+    .org-level.c-level::after,
+    .org-level.managers::after,
+    .org-level.it-admins::after {
+        content: '';
+        position: absolute;
+        width: 2px;
+        height: 40px;
+        background: #d35400;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+/* ===================== ORG CARD ===================== */
+.org-card {
+    background: #fff;
+    border-radius: 15px;
+    width: 180px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+    /* Hover ng org card */
+    .org-card:hover {
+        transform: translateY(-5px);
+        background: #fff3e6;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Image sa card */
+    .org-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 15px 15px 0 0;
+    }
+
+    /* Name */
+    .org-card h3 {
+        font-size: 1.1em;
+        margin: 10px 0 5px;
+        color: #d35400;
+    }
+
+    /* Position */
+    .org-card p {
+        font-size: 0.95em;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+/* ================= MODAL OVERLAY ================= */
+.modal {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.75);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden; /* 👈 instead of pointer-events */
+    transition: opacity 0.25s ease;
+}
+
+    /* SHOW MODAL */
+    .modal.show {
+        opacity: 1;
+        visibility: visible; /* 👈 instant click */
+    }
+
+
+/* ===================== MODAL CONTENT ===================== */
+.modal-content.modal-split {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 720px;
+    width: 90%;
+    display: flex;
+    gap: 25px;
+    position: relative;
+    transform: translateY(-20px) scale(0.97);
+    opacity: 0;
+    transition: all 0.25s ease;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+
+/* ===================== MODAL LEFT (IMAGE) ===================== */
+.modal-left {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .modal-left img {
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+/* ===================== MODAL RIGHT (TEXT) ===================== */
+.modal-right {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .modal-right h3 {
+        font-size: 1.8rem;
+        color: #d35400;
+    }
+
+    .modal-right p {
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+
+/* ===================== CLOSE BUTTON ===================== */
+.modal .close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 1.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #d35400;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+    .modal-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .org-card {
+        width: 45%;
+    }
+}
+
+@media (max-width: 480px) {
+    .org-card {
+        width: 100%;
+    }
+}

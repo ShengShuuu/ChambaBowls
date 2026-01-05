@@ -1,0 +1,222 @@
+﻿@page
+@model ChambaBowls.Pages.aboutModel
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<link rel="stylesheet" href="~/css/landing_page/about.css" asp-append-version="true" />
+
+<div class="about-container">
+
+    <header class="about-header">
+        <h1>About Chamba Bowls</h1>
+        <p>
+            A modern Filipino food brand built on comfort, culture,
+            and carefully crafted meals.
+        </p>
+    </header>
+
+    <section class="section-card">
+        <div class="section-header">
+            <span class="icon">🍲</span>
+            <h2>Background of the Company</h2>
+        </div>
+        <p>
+            Chamba Bowls is a modern Filipino food brand specializing in hearty,
+            flavorful, and convenient bowl meals. Founded in 2022 by siblings
+            Asher and Robinson Tan, the brand was inspired by their family’s
+            karinderia in Quezon City.
+        </p>
+    </section>
+
+    <section class="section-card">
+        <div class="section-header">
+            <span class="icon">🏠</span>
+            <h2>Early Beginnings</h2>
+        </div>
+        <ul>
+            <li>Started as a small kiosk along Maginhawa Street.</li>
+            <li>Initially offered five signature bowl meals.</li>
+            <li>Quickly gained traction among students and young professionals.</li>
+        </ul>
+    </section>
+
+    <section class="section-card">
+        <div class="section-header">
+            <span class="icon">🥗</span>
+            <h2>Menu & Signature Bowls</h2>
+        </div>
+        <p>
+            The menu highlights Filipino classics such as adobo, sisig,
+            tapa, and inihaw. Each bowl is thoughtfully assembled with rice,
+            fresh vegetables, flavorful sauces, and carefully selected toppings.
+        </p>
+    </section>
+
+    <section class="section-card">
+        <div class="section-header">
+            <span class="icon">🚀</span>
+            <h2>Business Growth</h2>
+        </div>
+        <ul>
+            <li>Expanded operations, workforce, and menu offerings.</li>
+            <li>Built strong partnerships with local suppliers.</li>
+            <li>Maintained consistent quality as a proudly Filipino brand.</li>
+        </ul>
+    </section>
+
+    <section class="section-card highlight">
+        <div class="section-header">
+            <span class="icon">📜</span>
+            <h2>Our Story Today</h2>
+        </div>
+        <p>
+            From a small kiosk on Maginhawa Street, Chamba Bowls continues
+            to grow while staying true to its roots. To support this growth,
+            the company developed a Human Resources Management Web System
+            that improves scheduling, attendance, payroll, and overall efficiency.
+        </p>
+    </section>
+
+</div>
+
+
+    <!-- Organizational Chart -->
+    <section class="org-chart-section" id="org-chart">
+        <h2>Organizational Chart</h2>
+        <div class="org-tree">
+
+            <!-- CEO -->
+            <div class="org-level ceo">
+                <div class="org-card" data-name="Mr. Ashier Brien Ross Maglaque" data-role="CEO" data-about="Chief Executive Officer of Chamba Bowls." data-img="~/images/ceo.png">
+                    <img src="~/images/ceo.png" alt="CEO">
+                    <h3>Mr. Ashier Brien Ross Maglaque</h3>
+                    <p>CEO</p>
+                </div>
+            </div>
+
+            <!-- COO -->
+            <div class="org-level c-level">
+                <div class="org-card" data-name="Mr. Robinson Tan" data-role="COO" data-about="Chief Operating Officer overseeing operations and growth." data-img="~/images/coo.png">
+                    <img src="~/images/coo.png" alt="COO">
+                    <h3>Mr. Robinson Tan</h3>
+                    <p>COO</p>
+                </div>
+            </div>
+
+            <!-- Managers -->
+            <div class="org-level managers">
+                <div class="org-card" data-name="Mr. James Angelo Valdez" data-role="Kitchen Operation Manager" data-about="Manages the kitchen operations and ensures quality." data-img="~/images/kitchen_manager.png">
+                    <img src="~/images/kitchen_manager.png" alt="Kitchen Manager">
+                    <h3>Mr. James Angelo Valdez</h3>
+                    <p>Kitchen Operation Manager</p>
+                </div>
+                <div class="org-card" data-name="Ms. Chelsie Dela-Cruz" data-role="Human Resource Manager" data-about="Manages HR functions including staffing and employee welfare." data-img="~/images/hr_manager.png">
+                    <img src="~/images/hr_manager.png" alt="HR Manager">
+                    <h3>Ms. Chelsie Dela-Cruz</h3>
+                    <p>Human Resource Manager</p>
+                </div>
+                <div class="org-card" data-name="Ms. Myriel Nepumoceno" data-role="Finance & Accounting Manager" data-about="Handles finances and accounting for the company." data-img="~/images/finance_manager.png">
+                    <img src="~/images/finance_manager.png" alt="Finance Manager">
+                    <h3>Ms. Myriel Nepumoceno</h3>
+                    <p>Finance & Accounting Manager</p>
+                </div>
+            </div>
+
+            <!-- IT Admins -->
+            <div class="org-level it-admins">
+                <div class="org-card" data-name="Mr. Daren Abrajano" data-role="IT & System Administrator" data-about="Manages IT systems and ensures smooth operations." data-img="~/images/org_chart/hero.jpg">
+                    <img src="~/images/org_chart/hero.jpg" alt="IT Admin 1">
+                    <h3>Mr. Daren Abrajano</h3>
+                    <p>IT & System Administrator</p>
+                </div>
+                <div class="org-card" data-name="Mr. Rey Reyes" data-role="IT & System Administrator" data-about="Maintains servers and IT infrastructure." data-img="~/images/org_chart/hero.jpg">
+                    <img src="~/images/org_chart/hero.jpg" alt="IT Admin 2">
+                    <h3>Mr. Rey Reyes</h3>
+                    <p>IT & System Administrator</p>
+                </div>
+            </div>
+
+            <!-- Supervisors -->
+            <div class="org-level supervisors">
+                <div class="org-card" data-name="Mr. Raphael Gonzalez" data-role="Logistics & Supply Chain Supervisor" data-about="Oversees logistics and supply chain operations." data-img="~/images/org_chart/hero.jpg">
+                    <img src="~/images/org_chart/hero.jpg" alt="Supervisor 1">
+                    <h3>Mr. Raphael Gonzalez</h3>
+                    <p>Logistics & Supply Chain Supervisor</p>
+                </div>
+                <div class="org-card" data-name="Mr. Renato Cojo" data-role="Logistics & Supply Chain Supervisor" data-about="Manages transportation and supply deliveries." data-img="~/images/org_chart/hero.jpg">
+                    <img src="~/images/org_chart/hero.jpg" alt="Supervisor 2">
+                    <h3>Mr. Renato Cojo</h3>
+                    <p>Logistics & Supply Chain Supervisor</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<!-- Modal -->
+<div id="profileModal" class="modal">
+    <div class="modal-content modal-split">
+        <span class="close">&times;</span>
+        <div class="modal-left">
+            <img id="modal-img" src="" alt="Profile Picture">
+        </div>
+        <div class="modal-right">
+            <h3 id="modal-name"></h3>
+            <p id="modal-role"></p>
+            <p id="modal-about"></p>
+        </div>
+    </div>
+</div>
+
+
+<!-- Script for Modal -->
+<script>
+    const modal = document.getElementById("profileModal");
+    const modalContent = modal.querySelector(".modal-content");
+    const modalImg = document.getElementById("modal-img");
+    const modalName = document.getElementById("modal-name");
+    const modalRole = document.getElementById("modal-role");
+    const modalAbout = document.getElementById("modal-about");
+    const closeBtn = modal.querySelector(".close");
+
+    // OPEN MODAL
+    document.querySelectorAll(".org-card").forEach(card => {
+        card.addEventListener("click", () => {
+            modalImg.src = card.querySelector("img").src;
+            modalName.textContent = card.dataset.name;
+            modalRole.textContent = card.dataset.role;
+            modalAbout.textContent = card.dataset.about;
+
+            modal.classList.add("show");
+        });
+    });
+
+    // CLOSE via X
+    closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        modal.classList.remove("show");
+    });
+
+    // CLOSE via background
+    modal.addEventListener("click", () => {
+        modal.classList.remove("show");
+    });
+
+    // STOP bubbling sa loob
+    modalContent.addEventListener("click", (e) => {
+        e.stopPropagation();
+    });
+
+    // ESC close
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            modal.classList.remove("show");
+        }
+    });
+</script>
+
+
+

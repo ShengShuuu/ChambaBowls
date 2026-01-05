@@ -1,0 +1,195 @@
+﻿/* ===== HERO BASE ===== */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('/images/hero.jpg') center / cover no-repeat;
+    background-size: 110%;
+    transition: background-position 0.1s linear, background-size 40s ease-in-out;
+    animation: heroZoom 40s ease-in-out infinite;
+}
+
+@keyframes heroZoom {
+    0%, 100% {
+        background-size: 110%;
+    }
+
+    50% {
+        background-size: 112%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 70vh;
+    }
+}
+
+
+/* ===== 3D CONTAINER ===== */
+.hero-3d {
+    padding: 70px 80px;
+    border-radius: 30px;
+    max-width: 900px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    transform-style: preserve-3d;
+    animation: heroFloat 6s ease-in-out infinite;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+/* ===== TEXT DEPTH + PULSE + SHIMMER ===== */
+.hero-title {
+    animation: fadeDown 1s ease-out, pulseGlow 3.5s ease-in-out infinite, shimmer 3s linear infinite;
+    transform: translateZ(70px);
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: white;
+}
+
+.hero-text {
+    animation: fadeUp 1.2s ease-out;
+    transform: translateZ(45px);
+    opacity: 0.9;
+}
+
+/* ===== FLOATING ANIMATION ===== */
+@keyframes heroFloat {
+    0%,100% {
+        transform: rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: rotateX(4deg) rotateY(-4deg) translateY(-15px) scale(1.02);
+    }
+}
+
+/* ===== FADE ANIMATIONS ===== */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) translateZ(70px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(70px);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) translateZ(45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(45px);
+    }
+}
+
+/* ===== HEADLINE PULSE ===== */
+@keyframes pulseGlow {
+    0%,100% {
+        text-shadow: 0 0 10px rgba(204,115,67,0.15);
+        transform: scale(1);
+    }
+
+    50% {
+        text-shadow: 0 0 25px rgba(204,115,67,0.45);
+        transform: scale(1.015);
+    }
+}
+
+/* ===== SHIMMER EFFECT ===== */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ===== HERO BUTTONS ===== */
+.hero-btn {
+    display: inline-block;
+    padding: 14px 48px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.apply-btn, .login-btn {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    margin-left: 12px;
+}
+
+    .apply-btn:hover, .login-btn:hover {
+        background-color: #CC7343;
+        border-color: #CC7343;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(204,115,67,0.4);
+    }
+
+/* ===== MOBILE ===== */
+@media (max-width:768px) {
+    .hero-3d {
+        padding: 45px 30px;
+        animation: none;
+        transform: none;
+    }
+}
+
+@media (max-width:480px) {
+    .hero-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 12px;
+    }
+
+    .login-btn {
+        margin-left: 0;
+    }
+}
+
+
+/* ===== TEAM CARDS ===== */
+.team-card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.7s ease-out;
+}
+
+    .team-card.fade-in {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+    }
+
+        .team-card:hover .team-img {
+            transform: scale(1.05);
+        }
+
+.team-img {
+    transition: transform 0.4s ease-out;
+}
