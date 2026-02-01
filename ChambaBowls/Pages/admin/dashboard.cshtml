@@ -3,59 +3,306 @@
 @{
     ViewBag.Title = "Dashboard";
 }
+<link rel="stylesheet" href="~/css/admin/dashboard.css" asp-append-version="true" />
 
+<div class="dashboard-container">
+    <!-- Header Stats Overview -->
+    <div class="stats-grid">
+        <!-- Total Employees Card with Mini Chart -->
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon employees">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Employees</span>
+                    <span class="stat-value">@Model.TotalEmployees</span>
+                </div>
+            </div>
+            <canvas id="employeesChart" class="mini-chart"></canvas>
+        </div>
 
+        <!-- Job Posts Card -->
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon jobs">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Open Job Posts</span>
+                    <span class="stat-value">@Model.OpenJobPosts</span>
+                </div>
+            </div>
+            <canvas id="jobsChart" class="mini-chart"></canvas>
+        </div>
 
-<!-- 🔹 Stat Boxes -->
-<div class="row g-4">
-    @* Each box styled for quick scanning *@
-    <div class="col-md-2">
-        <div class="card text-center shadow-sm border-0">
-            <div class="card-body">
-                <h6><i class="bi bi-person-fill me-1 text-primary"></i> Employees</h6>
-                <h3>@Model.TotalEmployees</h3>
+        <!-- Applications Card -->
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon applications">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Applications</span>
+                    <span class="stat-value">@Model.TotalApplications</span>
+                </div>
             </div>
+            <canvas id="applicationsChart" class="mini-chart"></canvas>
+        </div>
+
+        <!-- Leave Requests Card -->
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon leaves">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Pending Leaves</span>
+                    <span class="stat-value">@Model.PendingLeaveRequests</span>
+                </div>
+            </div>
+            <canvas id="leavesChart" class="mini-chart"></canvas>
         </div>
     </div>
-    <div class="col-md-2">
-        <div class="card text-center shadow-sm border-0">
-            <div class="card-body">
-                <h6><i class="bi bi-briefcase-fill me-1 text-success"></i> Job Posts</h6>
-                <h3>@Model.OpenJobPosts</h3>
+
+    <!-- Main Charts Section -->
+    <div class="charts-grid">
+        <!-- Attendance Overview -->
+        <div class="chart-card large">
+            <div class="chart-header">
+                <h3>Attendance Overview</h3>
+                <div class="chart-legend">
+                    <span class="legend-item present"><span class="dot"></span> Present</span>
+                    <span class="legend-item absent"><span class="dot"></span> Absent</span>
+                </div>
+            </div>
+            <canvas id="attendanceChart"></canvas>
+        </div>
+
+        <!-- Today's Attendance Pie -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Today's Status</h3>
+            </div>
+            <div class="pie-container">
+                <canvas id="todayPieChart"></canvas>
+                <div class="pie-stats">
+                    <div class="pie-stat present">
+                        <span class="pie-value">@Model.PresentToday</span>
+                        <span class="pie-label">Present</span>
+                    </div>
+                    <div class="pie-stat absent">
+                        <span class="pie-value">@Model.AbsentToday</span>
+                        <span class="pie-label">Absent</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col-md-2">
-        <div class="card text-center shadow-sm border-0">
-            <div class="card-body">
-                <h6><i class="bi bi-file-earmark-text-fill me-1 text-warning"></i> Applications</h6>
-                <h3>@Model.TotalApplications</h3>
+
+        <!-- Recruitment Funnel -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Recruitment Pipeline</h3>
             </div>
+            <canvas id="recruitmentChart"></canvas>
         </div>
-    </div>
-    <div class="col-md-2">
-        <div class="card text-center shadow-sm border-0">
-            <div class="card-body">
-                <h6><i class="bi bi-calendar-x-fill me-1 text-orange"></i> Leaves</h6>
-                <h3>@Model.PendingLeaveRequests</h3>
+
+        <!-- Monthly Trends -->
+        <div class="chart-card large">
+            <div class="chart-header">
+                <h3>Monthly Activity Trends</h3>
             </div>
-        </div>
-    </div>
-    <div class="col-md-2">
-        <div class="card text-center shadow-sm border-0">
-            <div class="card-body">
-                <h6><i class="bi bi-check2-square me-1 text-success"></i> Present</h6>
-                <h3>@Model.PresentToday</h3>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-2">
-        <div class="card text-center shadow-sm border-0">
-            <div class="card-body">
-                <h6><i class="bi bi-x-square-fill me-1 text-danger"></i> Absent</h6>
-                <h3>@Model.AbsentToday</h3>
-            </div>
+            <canvas id="trendsChart"></canvas>
         </div>
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    // Chart.js Global Configuration
+    Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
+    Chart.defaults.color = '#6b7280';
+
+    // Color Palette
+    const colors = {
+        primary: '#3b82f6',
+        success: '#10b981',
+        warning: '#f59e0b',
+        danger: '#ef4444',
+        purple: '#8b5cf6',
+        teal: '#14b8a6'
+    };
+
+    // Mini Sparkline Charts
+    function createSparkline(canvasId, color, data) {
+        new Chart(document.getElementById(canvasId), {
+            type: 'line',
+            data: {
+                labels: ['', '', '', '', '', '', ''],
+                datasets: [{
+                    data: data,
+                    borderColor: color,
+                    backgroundColor: color + '20',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { display: false },
+                    y: { display: false }
+                }
+            }
+        });
+    }
+
+    // Initialize Mini Charts
+    createSparkline('employeesChart', colors.primary, [45, 52, 48, 58, 55, 62, @Model.TotalEmployees]);
+    createSparkline('jobsChart', colors.success, [3, 5, 4, 6, 5, 7, @Model.OpenJobPosts]);
+    createSparkline('applicationsChart', colors.warning, [12, 18, 15, 22, 20, 28, @Model.TotalApplications]);
+    createSparkline('leavesChart', colors.danger, [2, 4, 3, 5, 4, 6, @Model.PendingLeaveRequests]);
+
+    // Attendance Overview Chart (Bar)
+    new Chart(document.getElementById('attendanceChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [
+                {
+                    label: 'Present',
+                    data: [58, 62, 60, 65, 63, 45, 40],
+                    backgroundColor: colors.success + 'dd',
+                    borderRadius: 8
+                },
+                {
+                    label: 'Absent',
+                    data: [7, 3, 5, 0, 2, 20, 25],
+                    backgroundColor: colors.danger + 'dd',
+                    borderRadius: 8
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: '#f3f4f6' } }
+            }
+        }
+    });
+
+    // Today's Pie Chart
+    new Chart(document.getElementById('todayPieChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Present', 'Absent'],
+            datasets: [{
+                data: [@Model.PresentToday, @Model.AbsentToday],
+                backgroundColor: [colors.success, colors.danger],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+
+    // Recruitment Funnel Chart
+    new Chart(document.getElementById('recruitmentChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Applied', 'Screening', 'Interview', 'Offer', 'Hired'],
+            datasets: [{
+                data: [@Model.TotalApplications, Math.floor(@Model.TotalApplications * 0.6), Math.floor(@Model.TotalApplications * 0.3), Math.floor(@Model.TotalApplications * 0.15), Math.floor(@Model.TotalApplications * 0.1)],
+                backgroundColor: [
+                    colors.primary,
+                    colors.purple,
+                    colors.warning,
+                    colors.teal,
+                    colors.success
+                ],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { color: '#f3f4f6' } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Monthly Trends Chart
+    new Chart(document.getElementById('trendsChart'), {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [
+                {
+                    label: 'New Hires',
+                    data: [5, 8, 6, 10, 7, 12],
+                    borderColor: colors.success,
+                    backgroundColor: colors.success + '20',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Leave Requests',
+                    data: [12, 15, 18, 14, 20, 16],
+                    borderColor: colors.warning,
+                    backgroundColor: colors.warning + '20',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Resignations',
+                    data: [2, 1, 3, 2, 1, 2],
+                    borderColor: colors.danger,
+                    backgroundColor: colors.danger + '20',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { padding: 15, usePointStyle: true }
+                }
+            },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: '#f3f4f6' } }
+            }
+        }
+    });
+</script>

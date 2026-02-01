@@ -1,0 +1,134 @@
+﻿@page
+@model ChambaBowls.Pages.VerifyCodeModel
+@{
+    ViewData["Title"] = "Verify Code";
+    Layout = null;
+}
+<link rel="stylesheet" href="~/css/landing_page/verify_code.css" asp-append-version="true" />
+
+<div class="verify-container">
+    <div class="verify-card">
+        <!-- Logo/Icon -->
+        <div class="verify-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+            </svg>
+        </div>
+
+        <!-- Header -->
+        <div class="verify-header">
+            <h2>Two-Factor Authentication</h2>
+            <p class="subtitle">Enter the verification code sent to your device</p>
+        </div>
+
+        <!-- Form -->
+        <form method="post" asp-page-handler="Verify" class="verify-form">
+            <input type="hidden" asp-for="Email" />
+            <div class="form-group">
+                <label asp-for="Code">Verification Code</label>
+                <div class="input-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z" />
+                    </svg>
+                    <input asp-for="Code"
+                           class="form-control"
+                           placeholder="Enter 6-digit code"
+                           maxlength="6"
+                           autocomplete="off"
+                           autofocus />
+                </div>
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="error-message">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                        </svg>
+                        @Model.ErrorMessage
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                {
+                    <div class="success-message">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                        </svg>
+                        @Model.SuccessMessage
+                    </div>
+                }
+            </div>
+
+            <button type="submit" class="btn-verify">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                </svg>
+                Verify Code
+            </button>
+        </form>
+
+        <!-- Resend Section -->
+        <div class="resend-section">
+            <form method="post" asp-page-handler="Resend" class="resend-form">
+                <input type="hidden" asp-for="Email" />
+                <button type="submit" id="resendBtn" class="btn-resend">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                    </svg>
+                    Resend Code
+                </button>
+                <div id="timerText" class="timer-text"></div>
+            </form>
+        </div>
+
+        <!-- Help Text -->
+        <div class="help-text">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+            </svg>
+            <p>Didn't receive a code? Check your authenticator app or contact support.</p>
+        </div>
+    </div>
+
+    <!-- Security Notice -->
+    <div class="security-notice">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+        </svg>
+        <span>Your account is protected with two-factor authentication</span>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const resendBtn = document.getElementById("resendBtn");
+        const timerText = document.getElementById("timerText");
+
+        const resendExpiryStr = '@(Model.ResendAvailableAt?.ToString("yyyy-MM-ddTHH:mm:ssZ") ?? "")';
+        if (!resendExpiryStr) return;
+
+        function updateTimer() {
+            const expiry = new Date(resendExpiryStr).getTime();
+            const now = new Date().getTime();
+            const distance = expiry - now;
+
+            if (distance <= 0) {
+                resendBtn.disabled = false;
+                resendBtn.classList.remove('disabled');
+                timerText.innerText = "";
+                return;
+            }
+
+            resendBtn.disabled = true;
+            resendBtn.classList.add('disabled');
+
+            const totalSeconds = Math.floor(distance / 1000);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+
+            timerText.innerText = `Available in ${minutes}:${seconds.toString().padStart(2,"0")}`;
+
+            setTimeout(updateTimer, 1000);
+        }
+
+        updateTimer();
+    });
+</script>

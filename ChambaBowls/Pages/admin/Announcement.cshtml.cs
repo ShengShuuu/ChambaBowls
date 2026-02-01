@@ -3,10 +3,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using ChambaBowls.Data;
 using ChambaBowls.Models;
+using Microsoft.AspNetCore.Authorization;
 using System.ComponentModel.DataAnnotations;
 
 namespace ChambaBowls.Pages.Admin
 {
+    [Authorize(Roles = "Admin")] // ✅ Only Admins can access
     public class AnnouncementModel : PageModel
     {
         private readonly ChambaBowlsContext _context;

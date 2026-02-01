@@ -13,7 +13,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     .AddCookie(options =>
     {
         options.LoginPath = "/Index";
-        options.AccessDeniedPath = "/Index";
+        options.AccessDeniedPath = "/AccessDenied";
     });
 builder.Services.AddAuthorization();
 builder.Services.AddTransient<EmailSender>();

@@ -1,48 +1,100 @@
 ﻿@page
 @model ChambaBowls.Pages.user.user_leaveModel
+@{
+    ViewData["Title"] = "Leave";
+}
+<link rel="stylesheet" href="~/css/user/user_leave.css" asp-append-version="true" />
 
-<h2>Submit Leave Request</h2>
+<div class="leave-container">
+    <!-- Header -->
+    <div class="header-card">
+        <h1>Leave Request</h1>
+        <p>Submit and manage your leave requests</p>
+    </div>
 
-<form method="post" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <select name="LeaveType" class="form-select" required>
-            <option value="">-- Select Leave Type --</option>
-            <option value="Sick">Sick Leave</option>
-            <option value="Vacation">Vacation Leave</option>
-            <option value="Emergency">Emergency Leave</option>
-        </select>
+    <!-- Submit Form -->
+    <div class="form-card">
+        <h2>Submit Leave Request</h2>
+        <form method="post" class="leave-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Leave Type</label>
+                    <select name="LeaveType" class="form-select" required>
+                        <option value="">-- Select Leave Type --</option>
+                        <option value="Sick">Sick Leave</option>
+                        <option value="Vacation">Vacation Leave</option>
+                        <option value="Emergency">Emergency Leave</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" name="StartDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" name="EndDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                </div>
+            </div>
+        </form>
     </div>
-    <div class="col-md-3">
-        <input type="date" name="StartDate" class="form-control" required />
-    </div>
-    <div class="col-md-3">
-        <input type="date" name="EndDate" class="form-control" required />
-    </div>
-    <div class="col-md-2">
-        <button type="submit" class="btn btn-primary w-100">Submit</button>
-    </div>
-</form>
 
-<h3>Approved Leave Requests</h3>
+    <!-- Leave Requests Table -->
+    <div class="table-card">
+        <div class="table-header">
+            <h2>Your Leave Requests</h2>
+            <span class="record-count">@Model.ApprovedLeaves.Count() records</span>
+        </div>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Leave Type</th>
-            <th>Start Date</th>
-            <th>End Date</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var leave in Model.ApprovedLeaves)
+        @if (Model.ApprovedLeaves != null && Model.ApprovedLeaves.Any())
         {
-            <tr>
-                <td>@leave.LeaveType</td>
-                <td>@leave.StartDate.ToString("MM/dd/yyyy")</td>
-                <td>@leave.EndDate.ToString("MM/dd/yyyy")</td>
-                <td><span class="badge bg-success">@leave.Status</span></td>
-            </tr>
+            <div class="table-wrapper">
+                <table class="leave-table">
+                    <thead>
+                        <tr>
+                            <th>Leave Type</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Days</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var leave in Model.ApprovedLeaves)
+                        {
+                            var days = (leave.EndDate - leave.StartDate).Days + 1;
+                            <tr>
+                                <td>
+                                    <span class="leave-type-badge @leave.LeaveType.ToLower()">
+                                        @leave.LeaveType
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="date-cell">@leave.StartDate.ToString("MMM dd, yyyy")</span>
+                                </td>
+                                <td>
+                                    <span class="date-cell">@leave.EndDate.ToString("MMM dd, yyyy")</span>
+                                </td>
+                                <td>
+                                    <span class="days-badge">@days day(s)</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge @leave.Status.ToLower()">@leave.Status</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         }
-    </tbody>
-</table>
+        else
+        {
+            <div class="empty-state">
+                <p>No leave requests yet. Submit your first request above!</p>
+            </div>
+        }
+    </div>
+</div>

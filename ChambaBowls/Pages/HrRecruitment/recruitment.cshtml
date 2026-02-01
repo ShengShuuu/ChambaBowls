@@ -1,0 +1,150 @@
+﻿@page
+@model ChambaBowls.Pages.HrRecruitment.recruitmentModel
+@{
+    ViewBag.Title = "Recruitment Management";
+}
+
+<h2>Recruitment Management</h2>
+
+<div class="mb-4 d-flex gap-2">
+    <a asp-page="/HrRecruitment/recruitment_create" class="btn btn-primary">Add New Recruitment</a>
+    <a asp-page="/HrRecruitment/recruitment_history" class="btn btn-secondary">View Recruitment History</a>
+    <a asp-page="/HrRecruitment/recruitment_forinterview" class="btn btn-secondary">For Interview</a>
+</div>
+
+@foreach (var post in Model.RecruitmentPosts)
+{
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <strong>@post.JobTitle</strong>
+                <span class="badge @(post.Status == "Open" ? "bg-success" : "bg-secondary")">@post.Status</span>
+            </div>
+            <div>
+                @if (post.Status == "Open")
+                {
+                    <form method="post" asp-page-handler="Close" class="d-inline">
+                        <input type="hidden" name="id" value="@post.Id" />
+                        <button type="submit" class="btn btn-sm btn-warning">Close</button>
+                    </form>
+                }
+                else if (post.Status == "Closed")
+                {
+                    <form method="post" asp-page-handler="Open" class="d-inline">
+                        <input type="hidden" name="id" value="@post.Id" />
+                        <button type="submit" class="btn btn-sm btn-success">Open</button>
+                    </form>
+                }
+
+                <a asp-page="/admin/recruitment_edit" asp-route-id="@post.Id" class="btn btn-sm btn-info">Edit</a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <p>@post.Description</p>
+            @if (!string.IsNullOrEmpty(post.Responsibilities))
+            {
+                <h6>Responsibilities</h6>
+                <p>@post.Responsibilities</p>
+            }
+            @if (!string.IsNullOrEmpty(post.Qualifications))
+            {
+                <h6>Qualifications</h6>
+                <p>@post.Qualifications</p>
+            }
+            @if (!string.IsNullOrEmpty(post.Benefits))
+            {
+                <h6>Benefits</h6>
+                <p>@post.Benefits</p>
+            }
+        </div>
+
+        <div class="card-body border-top">
+            <h6>Applications</h6>
+            @if (post.Applications.Any())
+            {
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Applicant Name</th>
+                            <th>Email</th>
+                            <th>Date Applied</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var app in post.Applications)
+                        {
+                            <tr>
+                                <td>@app.FullName</td>
+                                <td>@app.Email</td>
+                                <td>@app.DateApplied.ToString("MM/dd/yyyy")</td>
+                                <td>
+                                    <span class="badge @(app.Status switch
+                                          {
+                                              "Pending" => "bg-warning",
+                                              "Accepted" => "bg-success",
+                                              "ForInterview" => "bg-info",
+                                              "Hired" => "bg-primary",
+                                              "Rejected" => "bg-danger",
+                                              _ => "bg-secondary"
+                                          })">@app.Status</span>
+                                </td>
+                                <td>
+                                    @if (app.Status == "Pending")
+                                    {
+                                        <form method="post" asp-page-handler="MarkForInterview" class="d-inline mb-1">
+                                            <input type="hidden" name="id" value="@app.Id" />
+                                            <button type="submit" class="btn btn-sm btn-success">Accept → Interview</button>
+                                        </form>
+
+                                        <form method="post" asp-page-handler="UpdateStatus" class="d-inline mb-1">
+                                            <input type="hidden" name="id" value="@app.Id" />
+                                            <input type="hidden" name="status" value="Rejected" />
+                                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                        </form>
+
+                                        @if (!string.IsNullOrEmpty(app.ResumeFilePath))
+                                        {
+                                            <a href="@Url.Content("~/" + app.ResumeFilePath)" class="btn btn-sm btn-secondary mb-1" download="@app.ResumeOriginalName">Download Resume</a>
+                                        }
+                                    }
+                                    else if (app.Status == "ForInterview")
+                                    {
+                                        <a asp-page="/admin/recruitment_forinterview" asp-route-applicationId="@app.Id" class="btn btn-sm btn-info mb-1">
+                                            Manage Interview
+                                        </a>
+                                    }
+                                    else if (app.Status == "Hired")
+                                    {
+                                        @if (app.AccountCreated)
+                                        {
+                                            <span class="text-success">Account Created</span>
+                                        }
+                                        else
+                                        {
+                                            <a asp-page="/admin/recruitment_create_account" asp-route-id="@app.Id" class="btn btn-sm btn-success mb-1">Create Account</a>
+                                        }
+                                    }
+                                    else if (app.Status == "Rejected")
+                                    {
+                                        <span class="text-muted d-block mb-1">No actions</span>
+                                        @if (!string.IsNullOrEmpty(app.ResumeFilePath))
+                                        {
+                                            <a href="@Url.Content("~/" + app.ResumeFilePath)" class="btn btn-sm btn-secondary mb-1" download="@app.ResumeOriginalName">Download Resume</a>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">No applications yet.</p>
+            }
+        </div>
+    </div>
+}

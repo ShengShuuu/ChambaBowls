@@ -1,0 +1,48 @@
+﻿@page
+@model ChambaBowls.Pages.manager.user_leaveModel
+
+<h2>Submit Leave Request</h2>
+
+<form method="post" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <select name="LeaveType" class="form-select" required>
+            <option value="">-- Select Leave Type --</option>
+            <option value="Sick">Sick Leave</option>
+            <option value="Vacation">Vacation Leave</option>
+            <option value="Emergency">Emergency Leave</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="date" name="StartDate" class="form-control" required />
+    </div>
+    <div class="col-md-3">
+        <input type="date" name="EndDate" class="form-control" required />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Submit</button>
+    </div>
+</form>
+
+<h3>Approved Leave Requests</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Leave Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var leave in Model.ApprovedLeaves)
+        {
+            <tr>
+                <td>@leave.LeaveType</td>
+                <td>@leave.StartDate.ToString("MM/dd/yyyy")</td>
+                <td>@leave.EndDate.ToString("MM/dd/yyyy")</td>
+                <td><span class="badge bg-success">@leave.Status</span></td>
+            </tr>
+        }
+    </tbody>
+</table>

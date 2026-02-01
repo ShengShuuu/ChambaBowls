@@ -1,0 +1,61 @@
+﻿﻿
+@page "{id:int?}"
+@model ChambaBowls.Pages.HrRecruitment.recruitment_create_accountModel
+@{
+    ViewData["Title"] = "Create Employee Account";
+}
+
+<h2>Create Employee Account</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Input.FullName" class="form-label">Full Name</label>
+        <input asp-for="Input.FullName" class="form-control" />
+        <span asp-validation-for="Input.FullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Email" class="form-label">Email</label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.PasswordHash" class="form-label">Password</label>
+        <input asp-for="Input.PasswordHash" type="password" class="form-control" />
+        <span asp-validation-for="Input.PasswordHash" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.JobTitle" class="form-label">Job Title</label>
+        <input asp-for="Input.JobTitle" class="form-control" />
+        <span asp-validation-for="Input.JobTitle" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.SystemRole" class="form-label">System Role</label>
+        <select asp-for="Input.SystemRole" class="form-select">
+            <option value="Employee">Employee</option>
+            <option value="HrRecruitment">HR Recruitment</option>
+            <option value="Admin">Admin</option>
+        </select>
+    </div>
+
+    <!-- Example extra fields -->
+    <div class="mb-3">
+        <label asp-for="Input.PhoneNumber" class="form-label">Phone Number</label>
+        <input asp-for="Input.PhoneNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Address" class="form-label">Address</label>
+        <input asp-for="Input.Address" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Create Account</button>
+    <a asp-page="/HrRecruitment/recruitment" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

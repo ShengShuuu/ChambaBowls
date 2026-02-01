@@ -1,10 +1,14 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using ChambaBowls.Data;
 using ChambaBowls.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ChambaBowls.Pages.admin
 {
+    [Authorize(Roles = "Admin")] // ✅ Only Admins can access this page
     public class employee_relations_irModel : PageModel
     {
         private readonly ChambaBowlsContext _context;
@@ -17,14 +21,33 @@ namespace ChambaBowls.Pages.admin
         [BindProperty]
         public IncidentReport NewIR { get; set; } = new IncidentReport();
 
-        public async Task OnGetAsync(int id)
+        // Dropdown list of employees
+        public List<SelectListItem> EmployeeEmails { get; set; } = new List<SelectListItem>();
+
+        public async Task OnGetAsync(int? id)
         {
-            // Pre-fill employee info based on UserId
-            var user = await _context.Users.FindAsync(id);
-            if (user != null)
+            // Load all employees for dropdown
+            EmployeeEmails = await _context.Users
+                .Select(u => new SelectListItem
+                {
+                    Value = u.Email,
+                    Text = u.Email
+                })
+                .ToListAsync();
+
+            if (id.HasValue)
             {
-                NewIR.UserId = user.Id;
-                NewIR.Email = user.Email;
+                var user = await _context.Users.FindAsync(id.Value);
+                if (user != null)
+                {
+                    NewIR.UserId = user.Id;
+                    NewIR.Email = user.Email; // Pre-select in dropdown
+                }
+            }
+
+            // Set default date to today
+            if (NewIR.DateFiled == default)
+            {
                 NewIR.DateFiled = DateTime.Today;
             }
         }
@@ -32,9 +55,7 @@ namespace ChambaBowls.Pages.admin
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
-            {
                 return Page();
-            }
 
             _context.IncidentReports.Add(NewIR);
             await _context.SaveChangesAsync();

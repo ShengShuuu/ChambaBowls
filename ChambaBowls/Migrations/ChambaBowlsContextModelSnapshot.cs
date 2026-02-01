@@ -108,6 +108,14 @@ namespace ChambaBowls.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("FiledByName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("NoteType")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -475,8 +483,8 @@ namespace ChambaBowls.Migrations
                     b.Property<string>("EmergencyContactRelationship")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("FaceDescriptor")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("FailedLoginAttempts")
+                        .HasColumnType("int");
 
                     b.Property<string>("FathersName")
                         .HasColumnType("nvarchar(max)");
@@ -487,12 +495,18 @@ namespace ChambaBowls.Migrations
                     b.Property<string>("Gender")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsTwoFactorEnabled")
+                        .HasColumnType("bit");
+
                     b.Property<string>("JobTitle")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("KnownAllergies")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("LockoutEnd")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("MothersName")
                         .HasColumnType("nvarchar(max)");
@@ -550,6 +564,15 @@ namespace ChambaBowls.Migrations
                     b.Property<string>("TINNumber")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("TwoFactorCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("TwoFactorExpiry")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("TwoFactorResendAvailableAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("VaccinationStatus")
                         .HasColumnType("nvarchar(max)");
 
@@ -568,6 +591,8 @@ namespace ChambaBowls.Migrations
                         {
                             Id = -1,
                             Email = "robinsontan.529@gmail.com",
+                            FailedLoginAttempts = 0,
+                            IsTwoFactorEnabled = true,
                             JobTitle = "Manager",
                             PasswordHash = "admin123",
                             SystemRole = "HRAdmin"

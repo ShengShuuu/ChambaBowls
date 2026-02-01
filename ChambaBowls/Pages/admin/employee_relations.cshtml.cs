@@ -2,9 +2,11 @@
 using ChambaBowls.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ChambaBowls.Pages.admin
 {
+    [Authorize(Roles = "Admin")] // ✅ Only Admins can access this page
     public class employee_relationsModel : PageModel
     {
         private readonly ChambaBowlsContext _context;
@@ -18,7 +20,7 @@ namespace ChambaBowls.Pages.admin
         public List<EmployeeRelationRecord> RelationRecords { get; set; } = new();
 
         // 🔹 Incident Reports
-        public List<IncidentReport> DisciplinaryRecords { get; set; } = new();
+        public List<IncidentReport> IncidentReports { get; set; } = new();
 
         // 🔹 Employee Notes
         public List<EmployeeNote> EmployeeNotes { get; set; } = new();
@@ -35,7 +37,7 @@ namespace ChambaBowls.Pages.admin
             var start = new DateTime(SelectedMonth.Value.Year, SelectedMonth.Value.Month, 1);
             var end = start.AddMonths(1);
 
-            // Attendance summary
+            // 🔹 Attendance summary
             var query = _context.AttendanceLogs
                 .Include(a => a.User)
                 .Where(a => a.Date >= start && a.Date < end);
@@ -46,9 +48,10 @@ namespace ChambaBowls.Pages.admin
             }
 
             RelationRecords = await query
-                 .GroupBy(a => new { a.User.Id, a.User.Email, a.User.JobTitle })
+                .GroupBy(a => new { a.User.Id, a.User.Email, a.User.JobTitle })
                 .Select(g => new EmployeeRelationRecord
                 {
+                    UserId = g.Key.Id,
                     Email = g.Key.Email,
                     JobTitle = g.Key.JobTitle,
                     PresentCount = g.Count(x => x.Status == "Present"),
@@ -57,24 +60,22 @@ namespace ChambaBowls.Pages.admin
                 })
                 .ToListAsync();
 
-            // Incident Reports
-            DisciplinaryRecords = await _context.IncidentReports
-                .Where(ir => string.IsNullOrEmpty(search) || ir.Email.Contains(search))
+            // 🔹 Fetch all Incident Reports
+            IncidentReports = await _context.IncidentReports
                 .OrderByDescending(ir => ir.DateFiled)
                 .ToListAsync();
 
-            // Employee Notes
+            // 🔹 Fetch all Employee Notes
             EmployeeNotes = await _context.EmployeeNotes
-                .Where(n => string.IsNullOrEmpty(search) || n.Email.Contains(search))
                 .OrderByDescending(n => n.DateFiled)
                 .ToListAsync();
         }
     }
 
-    // Attendance summary record
+    // 🔹 Attendance summary record
     public class EmployeeRelationRecord
     {
-        public int UserId { get; set; }   
+        public int UserId { get; set; }
         public string Email { get; set; } = string.Empty;
         public string JobTitle { get; set; } = string.Empty;
         public int PresentCount { get; set; }

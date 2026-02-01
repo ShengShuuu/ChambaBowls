@@ -2,30 +2,38 @@
 using ChambaBowls.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ChambaBowls.Pages.admin
 {
+    [Authorize(Roles = "Admin")]
     public class SettingsModel : PageModel
     {
         private readonly ChambaBowlsContext _context;
         private readonly IConfiguration _config;
+        private readonly PasswordHasher<UserAccount> _passwordHasher;
 
-        public SettingsModel(ChambaBowlsContext context, IConfiguration config)
+        public SettingsModel(
+            ChambaBowlsContext context,
+            IConfiguration config)
         {
             _context = context;
             _config = config;
+            _passwordHasher = new PasswordHasher<UserAccount>();
         }
 
         public List<UserAccount> Users { get; set; } = new();
         public List<string> BackupFiles { get; set; } = new();
 
+        // =========================
+        // LOAD PAGE
+        // =========================
         public void OnGet()
         {
-            // Get all users
             Users = _context.Users.ToList();
 
-            // Get existing backup files
             string backupDir = Path.Combine(Directory.GetCurrentDirectory(), "Backups");
             if (!Directory.Exists(backupDir))
                 Directory.CreateDirectory(backupDir);
@@ -36,7 +44,9 @@ namespace ChambaBowls.Pages.admin
                                    .ToList();
         }
 
-        // Change Admin Password
+        // =========================
+        // CHANGE PASSWORD 
+        // =========================
         public async Task<IActionResult> OnPostChangePasswordAsync(int userId, string newPassword)
         {
             if (string.IsNullOrWhiteSpace(newPassword))
@@ -52,109 +62,182 @@ namespace ChambaBowls.Pages.admin
                 return RedirectToPage();
             }
 
-            user.PasswordHash = newPassword; // TODO: hash in production
+            
+            user.PasswordHash = _passwordHasher.HashPassword(user, newPassword);
+
             await _context.SaveChangesAsync();
 
             TempData["SuccessMessage"] = "Password updated successfully.";
             return RedirectToPage();
         }
 
-        // Backup database to local project folder
-        public IActionResult OnPostBackup()
+        // =========================
+        // UPDATE USER ROLE
+        // =========================
+        public async Task<IActionResult> OnPostUpdateUserAsync(int userId, string systemRole)
         {
-            try
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null)
             {
-                string projectRoot = Directory.GetCurrentDirectory();
-                string backupDir = Path.Combine(projectRoot, "Backups");
-                if (!Directory.Exists(backupDir))
-                    Directory.CreateDirectory(backupDir);
-
-                string backupFileName = $"ChambaBowlsBackup_{DateTime.Now:yyyyMMdd_HHmmss}.bak";
-                string backupPath = Path.Combine(backupDir, backupFileName);
-
-                string connectionString = _config.GetConnectionString("DefaultConnection");
-
-                using var connection = new SqlConnection(connectionString);
-                connection.Open();
-
-                using var command = new SqlCommand(
-                    $@"BACKUP DATABASE [{connection.Database}] TO DISK = '{backupPath}' WITH INIT, FORMAT;",
-                    connection);
-
-                command.ExecuteNonQuery();
-
-                TempData["SuccessMessage"] = $"Backup created: {backupFileName}";
+                TempData["ErrorMessage"] = "User not found.";
+                return RedirectToPage();
             }
-            catch (Exception ex)
+
+            var oldRole = user.SystemRole;
+            user.SystemRole = systemRole;
+
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] =
+                $"User role updated from {oldRole} to {systemRole} successfully.";
+
+            var currentUserEmail = User.Identity?.Name;
+            if (user.Email == currentUserEmail)
             {
-                TempData["ErrorMessage"] = $"Backup failed: {ex.Message}";
+                TempData["WarningMessage"] =
+                    "Your role has been updated. Please log out and log back in.";
             }
 
             return RedirectToPage();
         }
 
-        // Restore from uploaded backup
+        // =========================
+        // DELETE USER
+        // =========================
+        public async Task<IActionResult> OnPostDeleteUserAsync(int userId)
+        {
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null)
+            {
+                TempData["ErrorMessage"] = "User not found.";
+                return RedirectToPage();
+            }
+
+            if (user.Email == User.Identity?.Name)
+            {
+                TempData["ErrorMessage"] = "You cannot delete your own account.";
+                return RedirectToPage();
+            }
+
+            _context.Users.Remove(user);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "User deleted successfully.";
+            return RedirectToPage();
+        }
+
+        // =========================
+        // BACKUP DATABASE
+        // =========================
+        public IActionResult OnPostBackup()
+        {
+            try
+            {
+                string backupDir = Path.Combine(
+                    Directory.GetCurrentDirectory(), "Backups");
+
+                Directory.CreateDirectory(backupDir);
+
+                string backupFileName =
+                    $"ChambaBowlsBackup_{DateTime.Now:yyyyMMdd_HHmmss}.bak";
+
+                string backupPath =
+                    Path.Combine(backupDir, backupFileName);
+
+                using var connection =
+                    new SqlConnection(_config.GetConnectionString("DefaultConnection"));
+
+                connection.Open();
+
+                using var command = new SqlCommand(
+                    $@"BACKUP DATABASE [{connection.Database}]
+                       TO DISK = '{backupPath}'
+                       WITH INIT, FORMAT;",
+                    connection);
+
+                command.ExecuteNonQuery();
+
+                TempData["SuccessMessage"] =
+                    $"Backup created: {backupFileName}";
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] =
+                    $"Backup failed: {ex.Message}";
+            }
+
+            return RedirectToPage();
+        }
+
+        // =========================
+        // RESTORE DATABASE
+        // =========================
         public async Task<IActionResult> OnPostRestoreAsync(IFormFile backupFile)
         {
             if (backupFile == null || backupFile.Length == 0)
             {
-                TempData["ErrorMessage"] = "Please upload a backup file (.bak).";
+                TempData["ErrorMessage"] =
+                    "Please upload a backup file (.bak).";
                 return RedirectToPage();
             }
 
             try
             {
-                // Save uploaded backup temporarily
-                string projectRoot = Directory.GetCurrentDirectory();
-                string restoreDir = Path.Combine(projectRoot, "RestoreTemp");
-                if (!Directory.Exists(restoreDir))
-                    Directory.CreateDirectory(restoreDir);
+                string restoreDir =
+                    Path.Combine(Directory.GetCurrentDirectory(), "RestoreTemp");
 
-                string restorePath = Path.Combine(restoreDir, Path.GetFileName(backupFile.FileName));
+                Directory.CreateDirectory(restoreDir);
 
-                using (var stream = new FileStream(restorePath, FileMode.Create))
+                string restorePath =
+                    Path.Combine(restoreDir, backupFile.FileName);
+
+                using (var stream =
+                    new FileStream(restorePath, FileMode.Create))
                 {
                     await backupFile.CopyToAsync(stream);
                 }
 
-                // Connect to master database to restore
-                var builder = new SqlConnectionStringBuilder(_config.GetConnectionString("DefaultConnection"))
-                {
-                    InitialCatalog = "master"
-                };
+                var builder =
+                    new SqlConnectionStringBuilder(
+                        _config.GetConnectionString("DefaultConnection"))
+                    {
+                        InitialCatalog = "master"
+                    };
 
-                using var connection = new SqlConnection(builder.ConnectionString);
+                using var connection =
+                    new SqlConnection(builder.ConnectionString);
+
                 connection.Open();
 
-                string dbName = new SqlConnectionStringBuilder(_config.GetConnectionString("DefaultConnection")).InitialCatalog;
+                string dbName =
+                    new SqlConnectionStringBuilder(
+                        _config.GetConnectionString("DefaultConnection"))
+                        .InitialCatalog;
 
-                // Force single user
-                using (var cmd = new SqlCommand(
-                    $"ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;", connection))
-                {
-                    cmd.ExecuteNonQuery();
-                }
+                new SqlCommand(
+                    $"ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;",
+                    connection).ExecuteNonQuery();
 
-                // Restore database
-                using (var cmd = new SqlCommand(
-                    $@"RESTORE DATABASE [{dbName}] FROM DISK='{restorePath}' WITH REPLACE;", connection))
-                {
-                    cmd.CommandTimeout = 600; // 10 minutes
-                    cmd.ExecuteNonQuery();
-                }
+                var restoreCmd = new SqlCommand(
+                    $@"RESTORE DATABASE [{dbName}]
+                       FROM DISK='{restorePath}'
+                       WITH REPLACE;",
+                    connection);
 
-                // Set back to multi-user
-                using (var cmd = new SqlCommand(
-                    $"ALTER DATABASE [{dbName}] SET MULTI_USER;", connection))
-                {
-                    cmd.ExecuteNonQuery();
-                }
+                restoreCmd.CommandTimeout = 600;
+                restoreCmd.ExecuteNonQuery();
 
-                TempData["SuccessMessage"] = "Database restored successfully. Please restart the application.";
+                new SqlCommand(
+                    $"ALTER DATABASE [{dbName}] SET MULTI_USER;",
+                    connection).ExecuteNonQuery();
+
+                TempData["SuccessMessage"] =
+                    "Database restored. Please restart the application.";
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Restore failed: {ex.Message}";
+                TempData["ErrorMessage"] =
+                    $"Restore failed: {ex.Message}";
             }
 
             return RedirectToPage();

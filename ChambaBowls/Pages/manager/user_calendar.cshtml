@@ -1,0 +1,27 @@
+﻿@page
+@model ChambaBowls.Pages.manager.user_calendarModel
+@{
+    ViewData["Title"] = "Calendar";
+}
+
+<h2>Calendar - @Model.SelectedYear</h2>
+
+<h3>Holidays</h3>
+<ul>
+    @foreach (var h in Model.Holidays)
+    {
+        <li>@h.Date.ToString("MMM dd") - @h.Name</li>
+    }
+</ul>
+
+<h3>Announcements</h3>
+<ul>
+    @foreach (var a in Model.Announcements)
+    {
+        <li>
+            @a.StartDate.ToString("MMM dd") -
+            @(a.EndDate.HasValue ? $"{a.EndDate.Value:MMM dd} " : "") :
+            @a.Title
+        </li>
+    }
+</ul>

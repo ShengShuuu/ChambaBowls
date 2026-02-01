@@ -3,46 +3,105 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewBag.Title - HR Admin Panel</title>
-
+    <title>@ViewData["Title"]</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin/admin.css" asp-append-version="true" />
+    <link rel="icon" type="image/png" href="~/images/logo.png" />
 </head>
 <body>
-    <div class="d-flex" style="min-height: 100vh;">
-        <!-- Sidebar -->
-        <nav class="bg-dark text-white p-3" style="width: 240px;">
-            <h4 class="text-center mb-4">HR Admin</h4>
-            <ul class="nav flex-column">
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/dashboard">Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/Announcement">Announcement</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/attendance">Attendance</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/employee">Employee</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/employee_relations">Employee Relations</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/leave">Leave</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/recruitment">Recruitment</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/training">Training</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="/admin/settings">Settings</a></li>
-                <li class="nav-item"><a class="nav-link text-danger" href="/admin/logout">Logout</a></li>
-            </ul>
-        </nav>
-
-        <!-- Main content -->
-        <div class="flex-grow-1 p-4">
-            @RenderBody()
-
-            
+    <nav id="mainNavbar">
+        <div class="navbar-brand">
+            <img src="/images/logo.png" alt="Logo" class="brand-logo" />
+            <span class="brand-text">Admin Portal</span>
         </div>
-    </div>
 
-    <!-- jQuery (from CDN) -->
+        <div class="burger" id="burgerMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="/admin/dashboard" data-page="dashboard">Dashboard</a>
+            <a href="/admin/announcement" data-page="announcement">Announcement</a>
+            <a href="/admin/attendance" data-page="attendance">Attendance</a>
+            <a href="/admin/employee" data-page="employee">Employee</a>
+            <a href="/admin/employee_relations" data-page="employee_relations">Employee Relations</a>
+            <a href="/admin/leave" data-page="leave">Leave</a>
+            <a href="/admin/recruitment" data-page="recruitment">Recruitment</a>
+            <a href="/admin/training" data-page="training">Training</a>
+            <a href="/admin/settings" data-page="settings">Settings</a>
+            <a class="text-danger" href="/admin/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <a href="#" class="footer-link">HR Admin © 2026</a>
+    </footer>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        (function() {
+            // Burger menu toggle
+            const burger = document.getElementById('burgerMenu');
+            const navLinks = document.getElementById('navLinks');
 
-    <!-- Bootstrap JS Bundle (includes Toasts, Popper, etc.) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            if (burger && navLinks) {
+                burger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('show');
+                });
 
-    <!-- Your custom script -->
-    <script src="~/js/compensation.js" asp-append-version="true"></script>
+                // Close menu when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!navLinks.contains(e.target) && !burger.contains(e.target)) {
+                        navLinks.classList.remove('show');
+                    }
+                });
+
+                // Close menu when clicking a link
+                const links = navLinks.querySelectorAll('a');
+                links.forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth <= 992) {
+                            navLinks.classList.remove('show');
+                        }
+                    });
+                });
+            }
+
+            // Set active link based on current URL
+                    function setActiveLink() {
+            const currentPath = window.location.pathname.toLowerCase().replace(/\/$/, '');
+            const links = document.querySelectorAll('.nav-links a:not(.text-danger)');
+
+            links.forEach(function(link) {
+                link.classList.remove('active');
+
+                let linkPath = link.getAttribute('href').toLowerCase().replace(/\/$/, '');
+
+                // Exact match
+                if (currentPath === linkPath) {
+                    link.classList.add('active');
+                    return;
+                }
+
+                // Child page match (must follow with slash)
+                if (currentPath.startsWith(linkPath + '/')) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+
+            // Run on page load
+            setActiveLink();
+        })();
+    </script>
 
     @RenderSection("Scripts", required: false)
 </body>

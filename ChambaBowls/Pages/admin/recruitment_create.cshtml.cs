@@ -1,11 +1,15 @@
 ﻿using ChambaBowls.Data;
 using ChambaBowls.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 
+
 namespace ChambaBowls.Pages.admin
 {
+
+    [Authorize(Roles = "Admin")]
     public class recruitment_createModel : PageModel
     {
         private readonly ChambaBowlsContext _context;

@@ -3,60 +3,175 @@
 @{
     ViewData["Title"] = "Calendar";
 }
+<link rel="stylesheet" href="~/css/admin/calendar.css" asp-append-version="true" />
 
-<h2>Calendar</h2>
+<div class="calendar-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h2>📅 Calendar</h2>
+            <p class="subtitle">View holidays, announcements, and important dates</p>
+        </div>
+        <form method="post" asp-page-handler="Refresh" class="inline-form">
+            <input type="hidden" name="year" value="@Model.SelectedYear" />
+            <button type="submit" class="btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                </svg>
+                Refresh Holidays
+            </button>
+        </form>
+    </div>
 
-<!-- Refresh Holidays -->
-<form method="post" asp-page-handler="Refresh" class="mb-3">
-    <input type="hidden" name="year" value="@Model.SelectedYear" />
-    <button class="btn btn-warning">🔄 Refresh Holidays</button>
-</form>
+    <!-- Legend -->
+    <div class="legend-card">
+        <div class="legend-item">
+            <span class="legend-dot holiday"></span>
+            <span>Holidays</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-dot announcement"></span>
+            <span>Announcements</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-dot today"></span>
+            <span>Today</span>
+        </div>
+    </div>
 
-<div id="calendar"></div>
+    <!-- Calendar Card -->
+    <div class="calendar-card">
+        <div id="calendar"></div>
+    </div>
 
-<div class="mt-3">
-    <h4>Holidays & Announcements</h4>
-    <ul>
-        @foreach (var holiday in Model.Holidays)
-        {
-            <li>@holiday.Date.ToString("MMMM dd, yyyy") - @holiday.Name</li>
-        }
-        @foreach (var ann in Model.Announcements)
-        {
-            <li>@ann.StartDate.ToString("MMMM dd, yyyy") 
-                @(ann.EndDate.HasValue ? " - " + ann.EndDate.Value.ToString("MMMM dd, yyyy") : "") 
-                - @ann.Title
-            </li>
-        }
-    </ul>
+    <!-- Events List Section -->
+    <div class="events-section">
+        <div class="section-header">
+            <h3>Upcoming Events</h3>
+            <span class="count-badge">@(Model.Holidays.Count() + Model.Announcements.Count())</span>
+        </div>
+
+        <div class="events-grid">
+            <!-- Holidays Column -->
+            <div class="events-column">
+                <div class="column-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                    <h4>Holidays</h4>
+                    <span class="mini-count">@Model.Holidays.Count()</span>
+                </div>
+                <div class="events-list">
+                    @if (Model.Holidays != null && Model.Holidays.Any())
+                    {
+                        @foreach (var holiday in Model.Holidays.OrderBy(h => h.Date))
+                        {
+                            <div class="event-item holiday">
+                                <div class="event-date">
+                                    <div class="date-box">
+                                        <span class="month">@holiday.Date.ToString("MMM")</span>
+                                        <span class="day">@holiday.Date.Day</span>
+                                    </div>
+                                </div>
+                                <div class="event-details">
+                                    <h5>@holiday.Name</h5>
+                                    <p class="event-meta">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" />
+                                            <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                                        </svg>
+                                        @holiday.Date.DayOfWeek
+                                    </p>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="empty-message">
+                            <p>No holidays scheduled</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Announcements Column -->
+            <div class="events-column">
+                <div class="column-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" />
+                    </svg>
+                    <h4>Announcements</h4>
+                    <span class="mini-count">@Model.Announcements.Count()</span>
+                </div>
+                <div class="events-list">
+                    @if (Model.Announcements != null && Model.Announcements.Any())
+                    {
+                        @foreach (var ann in Model.Announcements.OrderBy(a => a.StartDate))
+                        {
+                            <div class="event-item announcement">
+                                <div class="event-date">
+                                    <div class="date-box">
+                                        <span class="month">@ann.StartDate.ToString("MMM")</span>
+                                        <span class="day">@ann.StartDate.Day</span>
+                                    </div>
+                                </div>
+                                <div class="event-details">
+                                    <h5>@ann.Title</h5>
+                                    @if (!string.IsNullOrEmpty(ann.Description))
+                                    {
+                                        <p class="event-description">@ann.Description</p>
+                                    }
+                                    <p class="event-meta">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                            <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" />
+                                        </svg>
+                                        @if (ann.EndDate.HasValue)
+                                        {
+                                            <span>@ann.StartDate.ToString("MMM dd") - @ann.EndDate.Value.ToString("MMM dd, yyyy")</span>
+                                        }
+                                        else
+                                        {
+                                            <span>@ann.StartDate.ToString("MMM dd, yyyy")</span>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="empty-message">
+                            <p>No announcements scheduled</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- Modal -->
-<div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+<!-- Event Modal -->
+<div class="modal" id="eventModal">
     <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="eventModalLabel"></h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body" id="eventModalBody">
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
+        <div class="modal-header">
+            <h3 id="eventModalLabel"></h3>
+            <button type="button" class="modal-close" onclick="closeEventModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="eventModalBody"></div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeEventModal()">Close</button>
+        </div>
     </div>
-  </div>
 </div>
 
 <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-    // Build combined events array safely
+    // Build combined events array
     var events = [];
 
-    // Add holidays
     @foreach (var h in Model.Holidays)
     {
             <text>
@@ -64,14 +179,15 @@
                 id: 'h-@h.Id',
                 title: '@h.Name',
                 start: '@h.Date.ToString("yyyy-MM-dd")',
-                color: '#ff6666',
+                color: '#ef4444',
+                backgroundColor: '#ef4444',
+                borderColor: '#dc2626',
                 isAnnouncement: false,
                 description: ''
             });
             </text>
     }
 
-    // Add announcements
     @foreach (var a in Model.Announcements)
     {
             <text>
@@ -79,12 +195,26 @@
                 id: 'a-@a.Id',
                 title: '@a.Title',
                 start: '@a.StartDate.ToString("yyyy-MM-dd")',
-                end: '@(a.EndDate.HasValue? a.EndDate.Value.ToString("yyyy-MM-dd") : "")',
-                color: '#66b3ff',
+                end: '@(a.EndDate.HasValue? a.EndDate.Value.AddDays(1).ToString("yyyy-MM-dd") : "")',
+                color: '#3b82f6',
+                backgroundColor: '#3b82f6',
+                borderColor: '#2563eb',
                 isAnnouncement: true,
                 description: '@(a.Description ?? "")'
             });
             </text>
+    }
+
+    function closeEventModal() {
+        document.getElementById('eventModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('eventModal');
+        if (event.target === modal) {
+            closeEventModal();
+        }
     }
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -92,23 +222,57 @@
             initialView: 'dayGridMonth',
             events: events,
             height: 'auto',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,dayGridWeek,listMonth'
+            },
+            buttonText: {
+                today: 'Today',
+                month: 'Month',
+                week: 'Week',
+                list: 'List'
+            },
             eventClick: function(info) {
                 var eventObj = info.event.extendedProps;
                 var modalTitle = info.event.title;
+                var startDate = info.event.start.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                var endDate = info.event.end ? info.event.end.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }) : null;
+
                 var modalBody = eventObj.isAnnouncement
-                    ? "<strong>Description:</strong> " + (eventObj.description || "-") + "<br><strong>Date:</strong> "
-                        + info.event.start.toLocaleDateString()
-                        + (info.event.end ? " - " + info.event.end.toLocaleDateString() : "")
-                    : "Holiday: " + info.event.title + "<br><strong>Date:</strong> " + info.event.start.toLocaleDateString();
+                    ? `
+                        <div class="modal-info-row">
+                            <strong>Type:</strong> <span class="badge announcement-badge">Announcement</span>
+                        </div>
+                        ${eventObj.description ? `<div class="modal-info-row"><strong>Description:</strong> <p>${eventObj.description}</p></div>` : ''}
+                        <div class="modal-info-row">
+                            <strong>Date:</strong> ${startDate}${endDate ? ` to ${endDate}` : ''}
+                        </div>
+                    `
+                    : `
+                        <div class="modal-info-row">
+                            <strong>Type:</strong> <span class="badge holiday-badge">Holiday</span>
+                        </div>
+                        <div class="modal-info-row">
+                            <strong>Date:</strong> ${startDate}
+                        </div>
+                    `;
 
                 document.getElementById('eventModalLabel').innerText = modalTitle;
                 document.getElementById('eventModalBody').innerHTML = modalBody;
-
-                var myModal = new bootstrap.Modal(document.getElementById('eventModal'));
-                myModal.show();
+                document.getElementById('eventModal').style.display = 'flex';
             }
         });
         calendar.render();
     });
 </script>
-

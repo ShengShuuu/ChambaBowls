@@ -1,154 +1,302 @@
 ﻿@page
 @model ChambaBowls.Pages.admin.employee_relationsModel
 @{
-    ViewBag.Title = "Employee Relation";
+    ViewBag.Title = "Employee Relations";
 }
+<link rel="stylesheet" href="~/css/admin/employee_relations.css" asp-append-version="true" />
 
-<h2 class="mb-4">Employee Relations</h2>
-
-<!-- Search and Filter -->
-<form method="get" class="row mb-3">
-    <div class="col-md-6">
-        <input type="text" name="search" value="@Model.SearchTerm" class="form-control" placeholder="Search by employee email" />
-    </div>
-    <div class="col-md-3">
-        <input type="month" name="month" value="@Model.SelectedMonth?.ToString("yyyy-MM")" class="form-control" />
-    </div>
-    <div class="col-md-3">
-        <button type="submit" class="btn btn-primary w-100">Apply</button>
-    </div>
-</form>
-
-<!-- Attendance & Relations Overview -->
-<div class="card shadow-sm mb-4">
-    <div class="card-header bg-secondary text-white">
-        Attendance & Relations Overview
-    </div>
-    <div class="card-body">
-        <table class="table table-striped table-sm">
-            <thead>
-                <tr>
-                    <th>Email</th>
-                    <th>Job Title</th>
-                    <th>Present Days</th>
-                    <th>Absent Days</th>
-                    <th>Late Count</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var record in Model.RelationRecords)
-                {
-                    <tr>
-                        <td>@record.Email</td>
-                        <td>@record.JobTitle</td>
-                        <td>@record.PresentCount</td>
-                        <td>@record.AbsentCount</td>
-                        <td>@record.LateCount</td>
-                        <td>
-                            @if (record.LateCount >= 3)
-                            {
-                                <span class="badge bg-danger">IR Case</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-success">Normal</span>
-                            }
-                        </td>
-                        <td>
-                            <a asp-page="employee_relations_ir" asp-route-id="@record.UserId" class="btn btn-sm btn-danger">File IR</a>
-                            <a asp-page="employee_relations_notes" asp-route-id="@record.UserId" class="btn btn-sm btn-info">Add Note</a>
-                            <a asp-page="employee_profile" asp-route-id="@record.UserId" class="btn btn-sm btn-secondary">View Profile</a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<!-- Side-by-Side History -->
-<div class="row">
-    <!-- Incident Reports -->
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-danger text-white">
-                Incident Reports
+<div class="relations-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h2>🤝 Employee Relations</h2>
+            <p class="subtitle">Track attendance, incidents, and employee notes</p>
+        </div>
+        <div class="header-stats">
+            <div class="stat-mini">
+                <span class="stat-number">@Model.RelationRecords.Count(r => r.LateCount >= 3)</span>
+                <span class="stat-label">IR Cases</span>
             </div>
-            <div class="card-body">
-                @if (Model.DisciplinaryRecords != null && Model.DisciplinaryRecords.Any())
-                {
-                    <table class="table table-bordered table-sm">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Email</th>
-                                <th>Case Type</th>
-                                <th>Description</th>
-                                <th>Outcome</th>
-                                <th>Filed By</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var caseRecord in Model.DisciplinaryRecords)
-                            {
-                                <tr>
-                                    <td>@caseRecord.DateFiled.ToShortDateString()</td>
-                                    <td>@caseRecord.Email</td>
-                                    <td>@caseRecord.CaseType</td>
-                                    <td>@caseRecord.Description</td>
-                                    <td>@caseRecord.Outcome</td>
-                                    <td>@caseRecord.FiledBy</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                }
-                else
-                {
-                    <p class="text-muted">No incident reports filed.</p>
-                }
+            <div class="stat-mini normal">
+                <span class="stat-number">@Model.RelationRecords.Count(r => r.LateCount < 3)</span>
+                <span class="stat-label">Normal</span>
             </div>
         </div>
     </div>
 
-    <!-- Employee Notes -->
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-info text-white">
-                Employee Notes
+    <!-- Search and Filter Card -->
+    <div class="filter-card">
+        <div class="filter-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+            <h3>Search & Filter</h3>
+        </div>
+        <form method="get" class="filter-form">
+            <div class="filter-group search">
+                <label>Search Employee</label>
+                <div class="search-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <input type="text" name="search" value="@Model.SearchTerm" placeholder="Search by employee email..." />
+                </div>
             </div>
-            <div class="card-body">
-                @if (Model.EmployeeNotes != null && Model.EmployeeNotes.Any())
-                {
-                    <table class="table table-bordered table-sm">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Email</th>
-                                <th>Note Type</th>
-                                <th>Content</th>
-                                <th>Filed By</th>
+            <div class="filter-group">
+                <label>Month</label>
+                <input type="month" name="month" value="@Model.SelectedMonth?.ToString("yyyy-MM")" />
+            </div>
+            <div class="filter-actions">
+                <button type="submit" class="btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z" />
+                    </svg>
+                    Apply
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Employee Overview Table -->
+    <div class="overview-section">
+        <div class="section-header">
+            <h3>Attendance & Relations Overview</h3>
+            <span class="count-badge">@Model.RelationRecords.Count()</span>
+        </div>
+
+        @if (Model.RelationRecords != null && Model.RelationRecords.Any())
+        {
+            <div class="table-container">
+                <table class="relations-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Job Title</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Late</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in Model.RelationRecords)
+                        {
+                            <tr class="@(record.LateCount >= 3 ? "row-warning" : "")">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar">
+                                            @record.Email.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <span>@record.Email</span>
+                                    </div>
+                                </td>
+                                <td>@record.JobTitle</td>
+                                <td>
+                                    <span class="metric-badge present">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                        </svg>
+                                        @record.PresentCount
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="metric-badge absent">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                                        </svg>
+                                        @record.AbsentCount
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="metric-badge late">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                                        </svg>
+                                        @record.LateCount
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (record.LateCount >= 3)
+                                    {
+                                        <span class="status-badge ir-case">⚠️ IR Case</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge normal">✓ Normal</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a asp-page="employee_relations_ir" asp-route-id="@record.UserId" class="action-btn ir" title="File IR">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                                            </svg>
+                                        </a>
+                                        <a asp-page="employee_relations_notes" asp-route-id="@record.UserId" class="action-btn note" title="Add Note">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                                            </svg>
+                                        </a>
+                                        <a asp-page="employee_profile" asp-route-id="@record.UserId" class="action-btn view" title="View Profile">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var note in Model.EmployeeNotes)
-                            {
-                                <tr>
-                                    <td>@note.DateFiled.ToShortDateString()</td>
-                                    <td>@note.Email</td>
-                                    <td>@note.NoteType</td>
-                                    <td>@note.Content</td>
-                                    <td>@note.FiledBy</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                </svg>
+                <h3>No employee records found</h3>
+                <p>Try adjusting your search or filters</p>
+            </div>
+        }
+    </div>
+
+    <!-- History Grid -->
+    <div class="history-grid">
+        <!-- Incident Reports -->
+        <div class="history-card ir-card">
+            <div class="history-header">
+                <div class="header-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                    </svg>
+                    <h4>Incident Reports</h4>
+                    <span class="mini-count">@(Model.IncidentReports?.Count() ?? 0)</span>
+                </div>
+                <a asp-page="employee_relations_ir" class="btn-add">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
+                    Add IR
+                </a>
+            </div>
+            <div class="history-body">
+                @if (Model.IncidentReports != null && Model.IncidentReports.Any())
+                {
+                    <div class="records-list">
+                        @foreach (var ir in Model.IncidentReports.Take(5))
+                        {
+                            <div class="record-item ir">
+                                <div class="record-date">
+                                    <span class="day">@ir.DateFiled.Day</span>
+                                    <span class="month">@ir.DateFiled.ToString("MMM")</span>
+                                </div>
+                                <div class="record-details">
+                                    <h5>@ir.Email</h5>
+                                    <p class="case-type">
+                                        <span class="badge case">@ir.CaseType</span>
+                                    </p>
+                                    <p class="description">@ir.Description</p>
+                                    @if (!string.IsNullOrEmpty(ir.Outcome))
+                                    {
+                                        <p class="outcome">
+                                            <strong>Outcome:</strong> @ir.Outcome
+                                        </p>
+                                    }
+                                    <p class="filed-by">Filed by @ir.FiledBy</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    @if (Model.IncidentReports.Count() > 5)
+                    {
+                        <div class="view-more">
+                            <a asp-page="employee_relations_ir" class="link-more">View all @Model.IncidentReports.Count() reports →</a>
+                        </div>
+                    }
                 }
                 else
                 {
-                    <p class="text-muted">No notes recorded.</p>
+                    <div class="empty-message">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                        </svg>
+                        <p>No incident reports filed</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Employee Notes -->
+        <div class="history-card notes-card">
+            <div class="history-header">
+                <div class="header-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                    </svg>
+                    <h4>Employee Notes</h4>
+                    <span class="mini-count">@(Model.EmployeeNotes?.Count() ?? 0)</span>
+                </div>
+                <a asp-page="employee_relations_notes" class="btn-add">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
+                    Add Note
+                </a>
+            </div>
+            <div class="history-body">
+                @if (Model.EmployeeNotes != null && Model.EmployeeNotes.Any())
+                {
+                    <div class="records-list">
+                        @foreach (var note in Model.EmployeeNotes.Take(5))
+                        {
+                            <div class="record-item note">
+                                <div class="record-date">
+                                    <span class="day">@note.DateFiled.Day</span>
+                                    <span class="month">@note.DateFiled.ToString("MMM")</span>
+                                </div>
+                                <div class="record-details">
+                                    <!-- Display FullName instead of Email -->
+                                    <h5>@(!string.IsNullOrEmpty(note.FullName) ? note.FullName : note.Email)</h5>
+                                    <p class="note-type">
+                                        <span class="badge note-type-badge">@note.NoteType</span>
+                                    </p>
+                                    <!-- Display first 100 characters of content with truncation -->
+                                    <p class="description">
+                                        @if (note.Content.Length > 100)
+                                        {
+                                            @note.Content.Substring(0, 100)
+                                
+                                            <span>...</span>
+                                        }
+                                        else
+                                        {
+                                            @note.Content
+                                        }
+                                    </p>
+                                    <!-- Display FiledByName instead of FiledBy -->
+                                    <p class="filed-by">Filed by @(!string.IsNullOrEmpty(note.FiledByName) ? note.FiledByName : note.FiledBy)</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    @if (Model.EmployeeNotes.Count() > 5)
+                    {
+                        <div class="view-more">
+                            <a asp-page="employee_relations_notes" class="link-more">View all @Model.EmployeeNotes.Count() notes →</a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="empty-message">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                        </svg>
+                        <p>No employee notes recorded</p>
+                    </div>
                 }
             </div>
         </div>

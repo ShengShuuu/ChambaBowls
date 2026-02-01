@@ -1,0 +1,46 @@
+﻿@page "{id:int}"
+@model ChambaBowls.Pages.HrRecruitment.recruitment_editModel
+@{
+    ViewData["Title"] = "Edit Recruitment Post";
+}
+
+<h2>Edit Recruitment Post</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Input.JobTitle" class="form-label">Job Title</label>
+        <input asp-for="Input.JobTitle" class="form-control" />
+        <span asp-validation-for="Input.JobTitle" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Description" class="form-label">General Description</label>
+        <textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Input.Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Responsibilities" class="form-label">Responsibilities</label>
+        <textarea asp-for="Input.Responsibilities" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Input.Responsibilities" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Qualifications" class="form-label">Qualifications</label>
+        <textarea asp-for="Input.Qualifications" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Input.Qualifications" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Benefits" class="form-label">Benefits</label>
+        <textarea asp-for="Input.Benefits" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Input.Benefits" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-page="/HrRecruitment/recruitment" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

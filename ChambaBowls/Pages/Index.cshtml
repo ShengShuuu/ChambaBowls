@@ -3,112 +3,200 @@
 @{
     ViewData["Title"] = "Home";
 }
-
 <link rel="stylesheet" href="~/css/landing_page/landing.css" />
 
-<div class="hero d-flex align-items-center text-center text-white mb-5">
-    <div class="hero-3d container">
-        <h1 class="fw-bold display-4 hero-title">
-            Serve Great Food. Build a Great Career.
+<!-- Hero Section -->
+<div class="hero">
+    <div class="hero-container">
+       
+        <h1 class="hero-title">
+            Serve Great Food.<br>
+            Build a Great Career.
         </h1>
-        <p class="lead mb-4 hero-text">
-            Apply for open positions and grow with the ChambaBowls team.
+        <p class="hero-text">
+            Join the ChambaBowls team and grow your career in a dynamic and supportive environment. Apply for open positions today.
         </p>
-
-        <a class="hero-btn apply-btn" asp-page="/apply">Apply Now</a>
-        <a class="hero-btn login-btn" asp-page="/login">Login</a>
-
-        
+        <div class="hero-btn-container">
+            <a class="hero-btn primary" asp-page="/apply">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                </svg>
+                Apply Now
+            </a>
+            <a class="hero-btn secondary" asp-page="/login">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+                Employee Login
+            </a>
+        </div>
     </div>
 </div>
 
-<div class="container my-5" id="our-team">
-    <h2 class="text-center mb-5">Our Team</h2>
-    <!-- Kitchen Crew -->
-    <div class="team-card row align-items-center mb-5 bg-light p-4 rounded">
-        <div class="col-md-4">
-            <img src="/images/kitchen.jpg" class="img-fluid rounded team-img" alt="Kitchen Crew">
+<!-- Our Team Section -->
+<div class="team-section" id="our-team">
+    <div class="section-header">
+        <h2>Meet Our Team</h2>
+        <p>The talented people who make ChambaBowls great</p>
+    </div>
+
+    <div class="team-grid">
+        <!-- Kitchen Crew -->
+        <div class="team-card">
+            <div class="card-image">
+                <img src="/images/kitchen.jpg" alt="Kitchen Crew">
+                <div class="card-overlay">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                        <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="card-content">
+                <h3>Kitchen Crew</h3>
+                <p>Our kitchen crew are the heart of ChambaBowls, preparing delicious meals with passion and precision. They ensure every dish meets our high standards of quality and taste.</p>
+                <div class="card-tags">
+                    <span class="tag">Cooking</span>
+                    <span class="tag">Food Prep</span>
+                    <span class="tag">Quality</span>
+                </div>
+            </div>
         </div>
-        <div class="col-md-8">
-            <h5>Kitchen Crew</h5>
-            <p>Our kitchen crew are the heart of ChambaBowls...</p>
+
+        <!-- Dining Crew -->
+        <div class="team-card">
+            <div class="card-image">
+                <img src="/images/dining.png" alt="Dining Crew">
+                <div class="card-overlay">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="card-content">
+                <h3>Dining Crew</h3>
+                <p>Our dining crew provide a welcoming and professional environment, ensuring every guest has an exceptional experience from start to finish.</p>
+                <div class="card-tags">
+                    <span class="tag">Service</span>
+                    <span class="tag">Customer Care</span>
+                    <span class="tag">Hospitality</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maintenance Crew -->
+        <div class="team-card">
+            <div class="card-image">
+                <img src="/images/maintenance.jpg" alt="Maintenance Crew">
+                <div class="card-overlay">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                        <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="card-content">
+                <h3>Maintenance Crew</h3>
+                <p>Our maintenance crew ensure ChambaBowls operates safely and efficiently, maintaining our facilities and equipment to the highest standards.</p>
+                <div class="card-tags">
+                    <span class="tag">Facilities</span>
+                    <span class="tag">Safety</span>
+                    <span class="tag">Operations</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Human Resources -->
+        <div class="team-card">
+            <div class="card-image">
+                <img src="/images/hr.jpg" alt="Human Resources">
+                <div class="card-overlay">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                        <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="card-content">
+                <h3>Human Resources</h3>
+                <p>Our HR team manages recruitment, employee relations, and professional development, ensuring our team members thrive and grow.</p>
+                <div class="card-tags">
+                    <span class="tag">Recruitment</span>
+                    <span class="tag">Development</span>
+                    <span class="tag">Support</span>
+                </div>
+            </div>
         </div>
     </div>
-    <!-- Dining Crew -->
-    <div class="team-card row align-items-center mb-5 flex-md-row-reverse p-4 rounded" style="background-color:#ffffff;">
-        <div class="col-md-4">
-            <img src="/images/dining.png" class="img-fluid rounded team-img" alt="Dining Crew">
-        </div>
-        <div class="col-md-8">
-            <h5>Dining Crew</h5>
-            <p>Our dining crew provide a welcoming and professional environment...</p>
-        </div>
+</div>
+
+<!-- Why Join Section -->
+<div class="why-join-section">
+    <div class="section-header dark">
+        <h2>Why Join ChambaBowls?</h2>
+        <p>We offer more than just a job</p>
     </div>
-    <!-- Maintenance Crew -->
-    <div class="team-card row align-items-center mb-5 bg-light p-4 rounded">
-        <div class="col-md-4">
-            <img src="/images/maintenance.jpg" class="img-fluid rounded team-img" alt="Maintenance Crew">
+
+    <div class="benefits-grid">
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+            </div>
+            <h4>Career Growth</h4>
+            <p>Opportunities for advancement and professional development</p>
         </div>
-        <div class="col-md-8">
-            <h5>Maintenance crew</h5>
-            <p>Our maintenance crew ensure ChambaBowls operates safely...</p>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                </svg>
+            </div>
+            <h4>Team Culture</h4>
+            <p>Work with passionate people in a supportive environment</p>
         </div>
-    </div>
-    <!-- Human Resources -->
-    <div class="team-card row align-items-center mb-5 flex-md-row-reverse p-4 rounded" style="background-color:#ffffff;">
-        <div class="col-md-4">
-            <img src="/images/hr.jpg" class="img-fluid rounded team-img" alt="Human Resources">
+
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                </svg>
+            </div>
+            <h4>Work-Life Balance</h4>
+            <p>Flexible schedules and time off to enjoy life</p>
         </div>
-        <div class="col-md-8">
-            <h5>Human Resources</h5>
-            <p>Our HR team manages recruitment, employee relations, and professional development...</p>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                    <path d="M12 2l-5.5 9h11z" />
+                    <circle cx="17.5" cy="17.5" r="4.5" />
+                    <path d="M3 13.5h8v8H3z" />
+                </svg>
+            </div>
+            <h4>Competitive Benefits</h4>
+            <p>Great compensation and employee perks</p>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <script>
-        // ===== TEAM CARD FADE =====
-        const cards = document.querySelectorAll('.team-card');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('fade-in'); });
-        }, { threshold: 0.1 });
-        cards.forEach(card => observer.observe(card));
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
 
-        // ===== HERO 3D TILT + CTA MAGNET + PARALLAX =====
-        const heroCard = document.querySelector('.hero-3d');
-        const buttons = document.querySelectorAll('.hero-btn');
-
-        if(heroCard){
-            document.addEventListener('mousemove', (e) => {
-                const x = (window.innerWidth/2 - e.clientX)/35;
-                const y = (window.innerHeight/2 - e.clientY)/35;
-                heroCard.style.transform = `rotateX(${y}deg) rotateY(${-x}deg) translateY(-10px)`;
-
-                // CTA magnet effect
-                buttons.forEach(btn => {
-                    const rect = btn.getBoundingClientRect();
-                    const btnX = rect.left + rect.width/2;
-                    const btnY = rect.top + rect.height/2;
-                    const dx = e.clientX - btnX;
-                    const dy = e.clientY - btnY;
-                    const dist = Math.sqrt(dx*dx + dy*dy);
-                    if(dist < 120) btn.style.transform = `translate(${dx*0.15}px, ${dy*0.15}px) scale(1.05)`;
-                    else btn.style.transform = '';
-                });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
             });
+        }, observerOptions);
 
-            document.addEventListener('mouseleave', () => {
-                heroCard.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
-                buttons.forEach(btn => btn.style.transform='');
-            });
-        }
-
-        // ===== PARALLAX BACKGROUND =====
-        window.addEventListener('scroll', () => {
-            const scrolled = window.scrollY;
-            const hero = document.querySelector('.hero');
-            if(hero) hero.style.backgroundPosition = `center ${scrolled*0.3}px`;
+        document.querySelectorAll('.team-card, .benefit-card').forEach(card => {
+            observer.observe(card);
         });
     </script>
 }

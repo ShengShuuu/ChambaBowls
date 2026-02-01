@@ -3,69 +3,104 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ChambaBowls</title>
 
-    <!-- Import map placeholder -->
-    <script type="importmap">
-        {
-            "imports": {}
-        }
-    </script>
+    <title>@ViewData["Title"] </title>
 
-    <!-- Bootstrap CSS (CDN) -->
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    
-
-    <!-- Custom site styles -->
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    
+    <!-- Layout CSS -->
+    <link rel="icon" type="image/png" href="~/images/logo.png" />
+    <link rel="stylesheet" href="~/css/landing_page/layout.css" asp-append-version="true" />
 </head>
-<body>
-    <!-- Header -->
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm mb-3">
-            <div class="container">
-                <!-- Brand -->
-                <a class="navbar-brand fw-bold text-primary" asp-area="" asp-page="/Index">ChambaBowls</a>
 
-                <!-- Responsive toggle -->
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header>
+        <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+
+                <!-- Logo -->
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-page="/Index">
+                    <span class="brand-text">ChambaBowls</span>
+                    <img src="~/images/logo.png" alt="Brand Logo" class="brand-logo">
+                </a>
+
+                <!-- Toggle -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- Navigation links -->
+                <!-- Links -->
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto gap-2">
                         <li class="nav-item">
-                            <a class="nav-link" asp-page="/Index"><i class="bi bi-house"></i> Home</a>
+                            <a class="nav-link nav-soft" asp-page="/Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-page="/apply"><i class="bi bi-briefcase"></i> Apply</a>
+                            <a class="nav-link nav-soft" asp-page="/apply">Apply</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-soft" asp-page="/about">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-soft" asp-page="/contact_us">Contact Us</a>
                         </li>
                     </ul>
                 </div>
+
             </div>
         </nav>
     </header>
 
-    <!-- Main content -->
-    <main class="container pb-3">
+    <!-- ================= CONTENT ================= -->
+    <main class="container py-4">
         @RenderBody()
     </main>
 
-    <!-- Footer -->
-    <footer class="border-top footer text-muted mt-5">
-        <div class="container text-center py-3">
-            <small>&copy; @DateTime.Now.Year ChambaBowls | Secure HR Portal | All rights reserved</small><br />
-            <span class="text-muted">Looking for a career? <a asp-page="/apply">Apply here</a>.</span>
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer border-top mt-5">
+        <div class="container text-center py-4">
+            <small class="text-muted">
+                © @DateTime.Now.Year • Chamba Bowls
+            </small>
+            <div class="mt-1">
+                <a asp-page="/apply" class="footer-link">Looking for a career? Apply here</a>
+            </div>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+   
 
     @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+                document.addEventListener("DOMContentLoaded", () => {
+
+            /* ================= ACTIVE PAGE ================= */
+            const currentPath = window.location.pathname.toLowerCase();
+            document.querySelectorAll(".nav-soft").forEach(link => {
+                if (link.getAttribute("href")?.toLowerCase() === currentPath) {
+                    link.classList.add("active");
+                }
+            });
+
+            /* ================= SCROLL EFFECT ================= */
+            const navbar = document.getElementById("mainNavbar");
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 30) {
+                    navbar.classList.add("scrolled");
+                } else {
+                    navbar.classList.remove("scrolled");
+                }
+            });
+
+        });
+
+    </script>
 </body>
 </html>

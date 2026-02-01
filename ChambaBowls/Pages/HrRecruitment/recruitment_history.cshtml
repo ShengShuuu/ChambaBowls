@@ -1,0 +1,116 @@
+﻿@page
+@model ChambaBowls.Pages.HrRecruitment.recruitment_historyModel
+@{
+    ViewData["Title"] = "Recruitment History";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">📋 Recruitment History</h2>
+
+    <!-- 🔍 Search & Filter Form -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-3">
+                    <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search by job, applicant, action..." />
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="StartDate" value="@(Model.StartDate?.ToString("yyyy-MM-dd"))" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="EndDate" value="@(Model.EndDate?.ToString("yyyy-MM-dd"))" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <select name="Category" class="form-select">
+                        <option value="">All Categories</option>
+                        <option value="PostCreated" selected="@(Model.Category == "PostCreated")">Created Posts</option>
+                        <option value="PostClosed" selected="@(Model.Category == "PostClosed")">Closed Posts</option>
+                        <option value="PostOpened" selected="@(Model.Category == "PostOpened")">Reopened Posts</option>
+                        <option value="PostEdited" selected="@(Model.Category == "PostEdited")">Edited Posts</option>
+                        <option value="StatusUpdate" selected="@(Model.Category == "StatusUpdate")">Status Updates</option>
+                        <option value="AccountCreated" selected="@(Model.Category == "AccountCreated")">Account Creations</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="PostId" class="form-select">
+                        <option value="">All Job Posts</option>
+                        @foreach (var post in Model.AllPosts)
+                        {
+                            <option value="@post.Id" selected="@(Model.PostId == post.Id)">
+                                @post.JobTitle
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-primary w-100">🔍 Filter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 📄 History Table -->
+    @if (Model.History.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date/Time</th>
+                            <th>Category</th>
+                            <th>Action</th>
+                            <th>Job Title</th>
+                            <th>Applicant</th>
+                            <th>Performed By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var h in Model.History)
+                        {
+                            <tr>
+                                <td>@h.Timestamp.ToLocalTime().ToString("MM/dd/yyyy hh:mm tt")</td>
+                                <td>
+                                    @switch (h.Category)
+                                    {
+                                        case "PostCreated":
+                                            <span class="badge bg-success">Created</span>
+                                            break;
+                                        case "PostClosed":
+                                            <span class="badge bg-danger">Closed</span>
+                                            break;
+                                        case "PostOpened":
+                                            <span class="badge bg-success">Reopened</span>
+                                            break;
+                                        case "PostEdited":
+                                            <span class="badge bg-info text-dark">Edited</span>
+                                            break;
+                                        case "StatusUpdate":
+                                            <span class="badge bg-warning text-dark">Status Update</span>
+                                            break;
+                                        case "AccountCreated":
+                                            <span class="badge bg-primary">Account Created</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-secondary">Other</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@h.Action</td>
+                                <td>@h.RecruitmentPost?.JobTitle</td>
+                                <td>@h.JobApplication?.FullName</td>
+                                <td>@h.PerformedBy</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No recruitment history found.
+        </div>
+    }
+</div>

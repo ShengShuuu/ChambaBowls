@@ -1,57 +1,270 @@
-﻿@page "{id:int}"
+﻿@page
 @model ChambaBowls.Pages.admin.employee_relations_notesModel
 @{
     ViewBag.Title = "Employee Notes";
 }
+<link rel="stylesheet" href="~/css/admin/employee_relations_notes.css" asp-append-version="true" />
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-8">
-        <div class="card shadow-sm">
-            <div class="card-header bg-info text-white">
-                <h4>Add Employee Note</h4>
+<div class="notes-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <a href="/admin/employee_relations" class="back-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+            Back to Employee Relations
+        </a>
+        <div class="header-content">
+            <div class="header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                </svg>
             </div>
-            <div class="card-body">
-                <form method="post">
-                    <input type="hidden" asp-for="NewNote.UserId" />
-
-                    <!-- Employee Info -->
-                    <div class="mb-3">
-                        <label class="form-label">Employee Email</label>
-                        <input asp-for="NewNote.Email" class="form-control" readonly />
-                    </div>
-
-                    <!-- Note Type -->
-                    <div class="mb-3">
-                        <label asp-for="NewNote.NoteType" class="form-label">Note Type</label>
-                        <select asp-for="NewNote.NoteType" class="form-select">
-                            <option value="">-- Select Type --</option>
-                            <option value="Commendation">Commendation</option>
-                            <option value="General Note">General Note</option>
-                            <option value="Performance Feedback">Performance Feedback</option>
-                        </select>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="mb-3">
-                        <label asp-for="NewNote.Content" class="form-label">Note Content</label>
-                        <textarea asp-for="NewNote.Content" class="form-control" rows="4" placeholder="Write your note here..."></textarea>
-                    </div>
-
-                    <!-- Filed By -->
-                    <div class="mb-3">
-                        <label asp-for="NewNote.FiledBy" class="form-label">Filed By</label>
-                        <input asp-for="NewNote.FiledBy" class="form-control" placeholder="HR Assistant / Manager" />
-                    </div>
-
-                    <!-- Date Filed -->
-                    <div class="mb-3">
-                        <label asp-for="NewNote.DateFiled" class="form-label">Date Filed</label>
-                        <input asp-for="NewNote.DateFiled" class="form-control" type="date" />
-                    </div>
-
-                    <button type="submit" class="btn btn-info w-100">Save Note</button>
-                </form>
+            <div>
+                <h2>Add Employee Note</h2>
+                <p class="subtitle">Document employee feedback, commendations, and observations</p>
             </div>
         </div>
     </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <div class="form-header">
+            <div class="note-indicator">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                </svg>
+                <span class="note-text">Employee Note</span>
+            </div>
+        </div>
+
+        <form method="post" class="notes-form">
+            <input type="hidden" asp-for="NewNote.UserId" />
+
+            <!-- Employee Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                    <h3>Employee Information</h3>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewNote.Email">
+                        Employee
+                        <span class="required">*</span>
+                    </label>
+                    <div class="select-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg>
+                        <select asp-for="NewNote.Email" class="form-control" required asp-items="Model.EmployeeEmails" onchange="updateFullName()">
+                            <option value="">-- Select Employee --</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="NewNote.Email" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewNote.FullName">
+                        Full Name
+                    </label>
+                    <div class="input-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                        <input asp-for="NewNote.FullName" class="form-control" readonly />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Note Details Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                    </svg>
+                    <h3>Note Details</h3>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="NewNote.NoteType">
+                            Note Type
+                            <span class="required">*</span>
+                        </label>
+                        <div class="select-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                            <select asp-for="NewNote.NoteType" class="form-control" required>
+                                <option value="">-- Select Note Type --</option>
+                                <option value="Commendation">🏆 Commendation</option>
+                                <option value="General Note">📝 General Note</option>
+                                <option value="Performance Feedback">📊 Performance Feedback</option>
+                                <option value="Meeting Notes">💬 Meeting Notes</option>
+                                <option value="Follow-up">🔄 Follow-up</option>
+                                <option value="Feedback: Suggestion">💡 Feedback - Suggestion</option>
+                                <option value="Feedback: Compliment">👍 Feedback - Compliment</option>
+                                <option value="Report: Complaint">❌ Report - Complaint</option>
+                                <option value="Report: Concern">⚠️ Report - Concern</option>
+                                <option value="Report: Behavioral Issue">🚩 Report - Behavioral Issue</option>
+                                <option value="Report: Performance Issue">📊 Report - Performance Issue</option>
+                                <option value="Other">🔹 Other</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="NewNote.NoteType" class="validation-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="NewNote.DateFiled">
+                            Date Filed
+                            <span class="required">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" />
+                            </svg>
+                            <input asp-for="NewNote.DateFiled" class="form-control" type="date" required />
+                        </div>
+                        <span asp-validation-for="NewNote.DateFiled" class="validation-message"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewNote.Content">
+                        Note Content
+                        <span class="required">*</span>
+                    </label>
+                    <div class="textarea-wrapper">
+                        <textarea asp-for="NewNote.Content" class="form-control" rows="6" required
+                                  placeholder="Write your note here..."></textarea>
+                        <span class="char-count" id="contentCharCount">0 / 1000</span>
+                    </div>
+                    <span asp-validation-for="NewNote.Content" class="validation-message"></span>
+                    <p class="field-hint">Be specific and objective in your observations</p>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewNote.FiledBy">
+                        Filed By (Your Email)
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                        <input asp-for="NewNote.FiledBy" class="form-control" required
+                               placeholder="Your email address" />
+                    </div>
+                    <span asp-validation-for="NewNote.FiledBy" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewNote.FiledByName">
+                        Filed By (Your Full Name)
+                    </label>
+                    <div class="input-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                        <input asp-for="NewNote.FiledByName" class="form-control"
+                               placeholder="Your full name" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <a href="/admin/employee_relations" class="btn-cancel">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                    Cancel
+                </a>
+                <button type="submit" class="btn-submit">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+                    </svg>
+                    Save Employee Note
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Note Types Guide -->
+    <div class="guide-grid">
+        <div class="guide-card commendation">
+            <div class="guide-icon">🏆</div>
+            <h4>Commendation</h4>
+            <p>Recognize exceptional work, achievements, or positive behavior</p>
+        </div>
+        <div class="guide-card feedback">
+            <div class="guide-icon">📊</div>
+            <h4>Performance Feedback</h4>
+            <p>Document constructive feedback on employee performance and development areas</p>
+        </div>
+        <div class="guide-card general">
+            <div class="guide-icon">📝</div>
+            <h4>General Note</h4>
+            <p>Record general observations, conversations, or employee updates</p>
+        </div>
+    </div>
+
+    <!-- Information Card -->
+    <div class="info-card">
+        <div class="info-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+            </svg>
+            <h4>Best Practices</h4>
+        </div>
+        <ul class="info-list">
+            <li>Employee notes help track development and maintain accurate records</li>
+            <li>Use commendations to reinforce positive behavior and boost morale</li>
+            <li>Performance feedback should be specific, actionable, and constructive</li>
+            <li>Document important conversations and agreements for future reference</li>
+            <li>Review notes regularly during performance evaluations</li>
+        </ul>
+    </div>
 </div>
+
+<script>
+    // Character counter for Content
+    const contentTextarea = document.querySelector('textarea[name="NewNote.Content"]');
+    const contentCounter = document.getElementById('contentCharCount');
+    if (contentTextarea && contentCounter) {
+        contentTextarea.addEventListener('input', function() {
+            const length = this.value.length;
+            contentCounter.textContent = length + ' / 1000';
+            if (length > 1000) {
+                contentCounter.style.color = '#ef4444';
+            } else {
+                contentCounter.style.color = '#6b7280';
+            }
+        });
+    }
+
+    // Auto-set today's date if empty
+    const dateInput = document.querySelector('input[name="NewNote.DateFiled"]');
+    if (dateInput && !dateInput.value) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+    }
+
+    // Update full name when employee is selected
+    function updateFullName() {
+        const emailSelect = document.querySelector('select[name="NewNote.Email"]');
+        const fullNameInput = document.querySelector('input[name="NewNote.FullName"]');
+
+        if (emailSelect && fullNameInput) {
+            const selectedText = emailSelect.options[emailSelect.selectedIndex].text;
+            fullNameInput.value = selectedText;
+        }
+    }
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

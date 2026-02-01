@@ -1,72 +1,123 @@
 ﻿@page
 @model ChambaBowls.Pages.user.user_trainingModel
+@{
+    ViewData["Title"] = "Training";
+}
+<link rel="stylesheet" href="~/css/user/user_training.css" asp-append-version="true" />
 
-<h2>My Trainings</h2>
+<div class="training-container">
+    <!-- Header -->
+    <div class="header-card">
+        <h1>My Trainings</h1>
+        <p>Track your training progress and complete assigned courses</p>
+    </div>
 
-<!-- Training Progress -->
-<div class="card mb-4">
-    <div class="card-header"><strong>Training Progress</strong></div>
-    <div class="card-body">
-        <p>
-            Completed @Model.CompletedCount of @Model.TotalCount trainings
-            (@Model.ProgressPercentage.ToString("0")%).
-        </p>
-        <div class="progress">
-            <div class="progress-bar bg-success" role="progressbar"
-                 style="width:@Model.ProgressPercentage%"
-                 aria-valuenow="@Model.ProgressPercentage"
-                 aria-valuemin="0" aria-valuemax="100">
-                @Model.ProgressPercentage.ToString("0")%
+    <!-- Training Progress Card -->
+    <div class="progress-card">
+        <div class="progress-header">
+            <h2>Training Progress</h2>
+            <span class="progress-stat">@Model.CompletedCount / @Model.TotalCount</span>
+        </div>
+        <div class="progress-body">
+            <p class="progress-text">
+                Completed <strong>@Model.CompletedCount</strong> of <strong>@Model.TotalCount</strong> trainings
+            </p>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: @Model.ProgressPercentage%">
+                    <span class="progress-text-bar">@Model.ProgressPercentage.ToString("0")%</span>
+                </div>
+            </div>
+            <div class="progress-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-value completed">@Model.CompletedCount</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">In Progress</span>
+                    <span class="stat-value pending">@(Model.TotalCount - Model.CompletedCount)</span>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Assigned Trainings -->
-<div class="card mb-4">
-    <div class="card-header"><strong>Assigned Trainings</strong></div>
-    <div class="card-body">
+    <!-- Assigned Trainings -->
+    <div class="trainings-card">
+        <div class="card-header">
+            <h2>Assigned Trainings</h2>
+            <span class="badge">@Model.AssignedTrainings.Count()</span>
+        </div>
+
         @if (Model.AssignedTrainings.Any())
         {
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Description</th>
-                        <th>Start Date</th>
-                        <th>End Date</th>
-                        <th>Status</th>
-                        <th>Completion Date</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var record in Model.AssignedTrainings)
-                    {
-                        <tr>
-                            <td>@record.Training.Title</td>
-                            <td>@record.Training.Description</td>
-                            <td>@record.Training.StartDate.ToString("MM/dd/yyyy")</td>
-                            <td>@record.Training.EndDate.ToString("MM/dd/yyyy")</td>
-                            <td>@record.Status</td>
-                            <td>@(record.CompletionDate?.ToString("MM/dd/yyyy") ?? "-")</td>
-                            <td>
-                                @if (record.Status != "Completed")
-                                {
-                                    <form method="post" asp-page-handler="MarkCompleted" class="d-inline">
-                                        <input type="hidden" name="recordId" value="@record.Id" />
-                                        <button type="submit" class="btn btn-sm btn-success">Mark Completed</button>
-                                    </form>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+            <div class="trainings-grid">
+                @foreach (var record in Model.AssignedTrainings)
+                {
+                    var isCompleted = record.Status == "Completed";
+                    var daysRemaining = (record.Training.EndDate - DateTime.Now).Days;
+
+                    <div class="training-card @(isCompleted ? "completed" : "pending")">
+                        <div class="training-header">
+                            <h3>@record.Training.Title</h3>
+                            <span class="status-badge @record.Status.ToLower()">@record.Status</span>
+                        </div>
+
+                        <p class="training-description">@record.Training.Description</p>
+
+                        <div class="training-dates">
+                            <div class="date-item">
+                                <span class="date-label">Start Date</span>
+                                <span class="date-value">@record.Training.StartDate.ToString("MMM dd, yyyy")</span>
+                            </div>
+                            <div class="date-item">
+                                <span class="date-label">End Date</span>
+                                <span class="date-value">@record.Training.EndDate.ToString("MMM dd, yyyy")</span>
+                            </div>
+                        </div>
+
+                        @if (daysRemaining > 0 && !isCompleted)
+                        {
+                            <div class="deadline-info">
+                                <span class="deadline-text">@daysRemaining day(s) remaining</span>
+                            </div>
+                        }
+                        else if (daysRemaining <= 0 && !isCompleted)
+                        {
+                            <div class="deadline-warning">
+                                <span class="deadline-text">Deadline passed</span>
+                            </div>
+                        }
+
+                        <div class="training-footer">
+                            @if (record.CompletionDate.HasValue)
+                            {
+                                <p class="completion-date">
+                                    Completed on @record.CompletionDate.Value.ToString("MMM dd, yyyy")
+                                </p>
+                            }
+
+                            @if (!isCompleted)
+                            {
+                                <form method="post" asp-page-handler="MarkCompleted" class="mark-form">
+                                    <input type="hidden" name="recordId" value="@record.Id" />
+                                    <button type="submit" class="btn-complete">Mark as Completed</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <div class="completed-badge">
+                                    <span>✓ Completed</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
         }
         else
         {
-            <p class="text-muted">No trainings assigned.</p>
+            <div class="empty-state">
+                <p>No trainings assigned yet. Check back soon!</p>
+            </div>
         }
     </div>
 </div>

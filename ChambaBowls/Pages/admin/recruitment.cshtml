@@ -3,148 +3,293 @@
 @{
     ViewBag.Title = "Recruitment Management";
 }
+<link rel="stylesheet" href="~/css/admin/recruitment.css" asp-append-version="true" />
 
-<h2>Recruitment Management</h2>
-
-<div class="mb-4 d-flex gap-2">
-    <a asp-page="/admin/recruitment_create" class="btn btn-primary">Add New Recruitment</a>
-    <a asp-page="/admin/recruitment_history" class="btn btn-secondary">View Recruitment History</a>
-    <a asp-page="/admin/recruitment_forinterview" class="btn btn-secondary">For Interview</a>
-</div>
-
-@foreach (var post in Model.RecruitmentPosts)
-{
-    <div class="card mb-4">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <div>
-                <strong>@post.JobTitle</strong>
-                <span class="badge @(post.Status == "Open" ? "bg-success" : "bg-secondary")">@post.Status</span>
-            </div>
-            <div>
-                @if (post.Status == "Open")
-                {
-                    <form method="post" asp-page-handler="Close" class="d-inline">
-                        <input type="hidden" name="id" value="@post.Id" />
-                        <button type="submit" class="btn btn-sm btn-warning">Close</button>
-                    </form>
-                }
-                else if (post.Status == "Closed")
-                {
-                    <form method="post" asp-page-handler="Open" class="d-inline">
-                        <input type="hidden" name="id" value="@post.Id" />
-                        <button type="submit" class="btn btn-sm btn-success">Open</button>
-                    </form>
-                }
-
-                <a asp-page="/admin/recruitment_edit" asp-route-id="@post.Id" class="btn btn-sm btn-info">Edit</a>
-            </div>
+<div class="recruitment-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h2>🎯 Recruitment Management</h2>
+            <p class="subtitle">Manage job postings and applications</p>
         </div>
-
-        <div class="card-body">
-            <p>@post.Description</p>
-            @if (!string.IsNullOrEmpty(post.Responsibilities))
-            {
-                <h6>Responsibilities</h6>
-                <p>@post.Responsibilities</p>
-            }
-            @if (!string.IsNullOrEmpty(post.Qualifications))
-            {
-                <h6>Qualifications</h6>
-                <p>@post.Qualifications</p>
-            }
-            @if (!string.IsNullOrEmpty(post.Benefits))
-            {
-                <h6>Benefits</h6>
-                <p>@post.Benefits</p>
-            }
-        </div>
-
-        <div class="card-body border-top">
-            <h6>Applications</h6>
-            @if (post.Applications.Any())
-            {
-                <table class="table table-sm">
-                    <thead>
-                        <tr>
-                            <th>Applicant Name</th>
-                            <th>Email</th>
-                            <th>Date Applied</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var app in post.Applications)
-                        {
-                            <tr>
-                                <td>@app.FullName</td>
-                                <td>@app.Email</td>
-                                <td>@app.DateApplied.ToString("MM/dd/yyyy")</td>
-                                <td>
-                                    <span class="badge @(app.Status switch
-                                          {
-                                              "Pending" => "bg-warning",
-                                              "Accepted" => "bg-success",
-                                              "ForInterview" => "bg-info",
-                                              "Hired" => "bg-primary",
-                                              "Rejected" => "bg-danger",
-                                              _ => "bg-secondary"
-                                          })">@app.Status</span>
-                                </td>
-                                <td>
-                                    @if (app.Status == "Pending")
-                                    {
-                                        <form method="post" asp-page-handler="MarkForInterview" class="d-inline mb-1">
-                                            <input type="hidden" name="id" value="@app.Id" />
-                                            <button type="submit" class="btn btn-sm btn-success">Accept → Interview</button>
-                                        </form>
-
-                                        <form method="post" asp-page-handler="UpdateStatus" class="d-inline mb-1">
-                                            <input type="hidden" name="id" value="@app.Id" />
-                                            <input type="hidden" name="status" value="Rejected" />
-                                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
-                                        </form>
-
-                                        @if (!string.IsNullOrEmpty(app.ResumeFilePath))
-                                        {
-                                            <a href="@Url.Content("~/" + app.ResumeFilePath)" class="btn btn-sm btn-secondary mb-1" download="@app.ResumeOriginalName">Download Resume</a>
-                                        }
-                                    }
-                                    else if (app.Status == "ForInterview")
-                                    {
-                                        <a asp-page="/admin/recruitment_forinterview" asp-route-applicationId="@app.Id" class="btn btn-sm btn-info mb-1">
-                                            Manage Interview
-                                        </a>
-                                    }
-                                    else if (app.Status == "Hired")
-                                    {
-                                        @if (app.AccountCreated)
-                                        {
-                                            <span class="text-success">Account Created</span>
-                                        }
-                                        else
-                                        {
-                                            <a asp-page="/admin/recruitment_create_account" asp-route-id="@app.Id" class="btn btn-sm btn-success mb-1">Create Account</a>
-                                        }
-                                    }
-                                    else if (app.Status == "Rejected")
-                                    {
-                                        <span class="text-muted d-block mb-1">No actions</span>
-                                        @if (!string.IsNullOrEmpty(app.ResumeFilePath))
-                                        {
-                                            <a href="@Url.Content("~/" + app.ResumeFilePath)" class="btn btn-sm btn-secondary mb-1" download="@app.ResumeOriginalName">Download Resume</a>
-                                        }
-                                    }
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            }
-            else
-            {
-                <p class="text-muted">No applications yet.</p>
-            }
+        <div class="header-actions">
+            <a asp-page="/admin/recruitment_create" class="btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+                New Job Post
+            </a>
+            <a asp-page="/admin/recruitment_history" class="btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" />
+                </svg>
+                History
+            </a>
+            <a asp-page="/admin/recruitment_forinterview" class="btn-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+                For Interview
+            </a>
         </div>
     </div>
+
+    <!-- Job Posts -->
+    @if (Model.RecruitmentPosts != null && Model.RecruitmentPosts.Any())
+    {
+        @foreach (var post in Model.RecruitmentPosts)
+        {
+            <div class="job-post-card">
+                <!-- Job Header -->
+                <div class="job-header">
+                    <div class="job-title-section">
+                        <h3>@post.JobTitle</h3>
+                        <span class="status-badge @(post.Status == "Open" ? "status-open" : "status-closed")">
+                            @(post.Status == "Open" ? "🟢" : "🔴") @post.Status
+                        </span>
+                    </div>
+                    <div class="job-actions">
+                        @if (post.Status == "Open")
+                        {
+                            <form method="post" asp-page-handler="Close" class="inline-form">
+                                <input type="hidden" name="id" value="@post.Id" />
+                                <button type="submit" class="btn-action close">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                                    </svg>
+                                    Close Post
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form method="post" asp-page-handler="Open" class="inline-form">
+                                <input type="hidden" name="id" value="@post.Id" />
+                                <button type="submit" class="btn-action open">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                    </svg>
+                                    Reopen Post
+                                </button>
+                            </form>
+                        }
+                        <a asp-page="/admin/recruitment_edit" asp-route-id="@post.Id" class="btn-action edit">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                            </svg>
+                            Edit
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Job Details -->
+                <div class="job-details">
+                    <div class="detail-section">
+                        <p class="description">@post.Description</p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(post.Responsibilities))
+                    {
+                        <div class="detail-section">
+                            <h4>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg>
+                                Responsibilities
+                            </h4>
+                            <p>@post.Responsibilities</p>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(post.Qualifications))
+                    {
+                        <div class="detail-section">
+                            <h4>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                    <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
+                                </svg>
+                                Qualifications
+                            </h4>
+                            <p>@post.Qualifications</p>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(post.Benefits))
+                    {
+                        <div class="detail-section">
+                            <h4>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                </svg>
+                                Benefits
+                            </h4>
+                            <p>@post.Benefits</p>
+                        </div>
+                    }
+                </div>
+
+                <!-- Applications Section -->
+                <div class="applications-section">
+                    <div class="applications-header">
+                        <h4>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                            </svg>
+                            Applications
+                        </h4>
+                        <span class="app-count">@post.Applications.Count()</span>
+                    </div>
+
+                    @if (post.Applications.Any())
+                    {
+                        <div class="applications-list">
+                            @foreach (var app in post.Applications)
+                            {
+                                <div class="application-item">
+                                    <div class="applicant-info">
+                                        <div class="applicant-avatar">
+                                            @app.FullName.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <div class="applicant-details">
+                                            <h5>@app.FullName</h5>
+                                            <p>@app.Email</p>
+                                            <span class="app-date">Applied: @app.DateApplied.ToString("MMM dd, yyyy")</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="app-status-actions">
+                                        <span class="app-status @GetApplicationStatusClass(app.Status)">
+                                            @GetApplicationStatusIcon(app.Status)
+                                            @app.Status
+                                        </span>
+
+                                        <div class="app-actions">
+                                            @if (app.Status == "Pending")
+                                            {
+                                                <form method="post" asp-page-handler="MarkForInterview" class="inline-form">
+                                                    <input type="hidden" name="id" value="@app.Id" />
+                                                    <button type="submit" class="action-btn accept">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                                        </svg>
+                                                        Accept
+                                                    </button>
+                                                </form>
+                                                <form method="post" asp-page-handler="UpdateStatus" class="inline-form">
+                                                    <input type="hidden" name="id" value="@app.Id" />
+                                                    <input type="hidden" name="status" value="Rejected" />
+                                                    <button type="submit" class="action-btn reject">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                                                        </svg>
+                                                        Reject
+                                                    </button>
+                                                </form>
+                                                @if (!string.IsNullOrEmpty(app.ResumeFilePath))
+                                                {
+                                                    <a href="@Url.Content("~/" + app.ResumeFilePath)" class="action-btn download" download="@app.ResumeOriginalName">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                                            <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z" />
+                                                        </svg>
+                                                        Resume
+                                                    </a>
+                                                }
+                                            }
+                                            else if (app.Status == "ForInterview")
+                                            {
+                                                <a asp-page="/admin/recruitment_forinterview" asp-route-applicationId="@app.Id" class="action-btn interview">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                                                    </svg>
+                                                    Interview
+                                                </a>
+                                            }
+                                            else if (app.Status == "Hired")
+                                            {
+                                                @if (app.AccountCreated)
+                                                {
+                                                    <span class="created-label">✓ Account Created</span>
+                                                }
+                                                else
+                                                {
+                                                    <a asp-page="/admin/recruitment_create_account" asp-route-id="@app.Id" class="action-btn create">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                                            <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                                                        </svg>
+                                                        Create Account
+                                                    </a>
+                                                }
+                                            }
+                                            else if (app.Status == "Rejected" && !string.IsNullOrEmpty(app.ResumeFilePath))
+                                            {
+                                                <a href="@Url.Content("~/" + app.ResumeFilePath)" class="action-btn download" download="@app.ResumeOriginalName">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                                        <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z" />
+                                                    </svg>
+                                                    Resume
+                                                </a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="no-applications">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                            </svg>
+                            <p>No applications yet</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
+                <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+            </svg>
+            <h3>No job posts yet</h3>
+            <p>Create your first recruitment post to start hiring</p>
+            <a asp-page="/admin/recruitment_create" class="btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+                Create Job Post
+            </a>
+        </div>
+    }
+</div>
+
+@functions {
+    public string GetApplicationStatusClass(string status)
+    {
+        return status switch
+        {
+            "Pending" => "status-pending",
+            "Accepted" => "status-accepted",
+            "ForInterview" => "status-interview",
+            "Hired" => "status-hired",
+            "Rejected" => "status-rejected",
+            _ => "status-default"
+        };
+    }
+
+    public string GetApplicationStatusIcon(string status)
+    {
+        return status switch
+        {
+            "Pending" => "⏳",
+            "Accepted" => "✓",
+            "ForInterview" => "📋",
+            "Hired" => "🎉",
+            "Rejected" => "✕",
+            _ => "●"
+        };
+    }
 }

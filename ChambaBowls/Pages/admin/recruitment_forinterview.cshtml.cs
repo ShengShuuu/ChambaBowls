@@ -1,12 +1,14 @@
 ﻿using ChambaBowls.Data;
 using ChambaBowls.Models;
 using ChambaBowls.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace ChambaBowls.Pages.admin
 {
+    [Authorize(Roles = "Admin")]
     public class RecruitmentForInterviewModel : PageModel
     {
         private readonly ChambaBowlsContext _context;

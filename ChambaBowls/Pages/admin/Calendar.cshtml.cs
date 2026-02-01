@@ -4,9 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using ChambaBowls.Data;
 using ChambaBowls.Models;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ChambaBowls.Pages.Admin
 {
+    [Authorize(Roles = "Admin")] // ✅ Only Admins can access
     public class CalendarModel : PageModel
     {
         private readonly IConfiguration _config;

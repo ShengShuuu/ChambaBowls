@@ -1,64 +1,236 @@
-﻿@page "{id:int}"
+﻿@page
 @model ChambaBowls.Pages.admin.employee_relations_irModel
 @{
     ViewBag.Title = "File Incident Report";
 }
+<link rel="stylesheet" href="~/css/admin/employee_relations_ir.css" asp-append-version="true" />
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-8">
-        <div class="card shadow-sm">
-            <div class="card-header bg-danger text-white">
-                <h4>File Incident Report</h4>
+<div class="ir-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <a href="/admin/employee_relations" class="back-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+            Back to Employee Relations
+        </a>
+        <div class="header-content">
+            <div class="header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                </svg>
             </div>
-            <div class="card-body">
-                <form method="post">
-                    <input type="hidden" asp-for="NewIR.UserId" />
-
-                    <!-- Employee Info -->
-                    <div class="mb-3">
-                        <label class="form-label">Employee Email</label>
-                        <input asp-for="NewIR.Email" class="form-control" readonly />
-                    </div>
-
-                    <!-- Case Type -->
-                    <div class="mb-3">
-                        <label asp-for="NewIR.CaseType" class="form-label">Case Type</label>
-                        <select asp-for="NewIR.CaseType" class="form-select">
-                            <option value="">-- Select Case Type --</option>
-                            <option value="Lateness">Lateness</option>
-                            <option value="Absenteeism">Absenteeism</option>
-                            <option value="Misconduct">Misconduct</option>
-                            <option value="Performance Issue">Performance Issue</option>
-                        </select>
-                    </div>
-
-                    <!-- Description -->
-                    <div class="mb-3">
-                        <label asp-for="NewIR.Description" class="form-label">Description</label>
-                        <textarea asp-for="NewIR.Description" class="form-control" rows="4"></textarea>
-                    </div>
-
-                    <!-- Outcome -->
-                    <div class="mb-3">
-                        <label asp-for="NewIR.Outcome" class="form-label">Outcome / Resolution</label>
-                        <textarea asp-for="NewIR.Outcome" class="form-control" rows="3"></textarea>
-                    </div>
-
-                    <!-- Filed By -->
-                    <div class="mb-3">
-                        <label asp-for="NewIR.FiledBy" class="form-label">Filed By</label>
-                        <input asp-for="NewIR.FiledBy" class="form-control" />
-                    </div>
-
-                    <!-- Date Filed -->
-                    <div class="mb-3">
-                        <label asp-for="NewIR.DateFiled" class="form-label">Date Filed</label>
-                        <input asp-for="NewIR.DateFiled" class="form-control" type="date" />
-                    </div>
-
-                    <button type="submit" class="btn btn-danger w-100">Submit IR</button>
-                </form>
+            <div>
+                <h2>File Incident Report</h2>
+                <p class="subtitle">Document employee incidents and violations</p>
             </div>
         </div>
     </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <div class="form-header">
+            <div class="severity-indicator">
+                <span class="severity-dot"></span>
+                <span class="severity-text">Incident Report</span>
+            </div>
+        </div>
+
+        <form method="post" class="ir-form">
+            <input type="hidden" asp-for="NewIR.UserId" />
+
+            <!-- Employee Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                    <h3>Employee Information</h3>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewIR.Email">
+                        Employee Email
+                        <span class="required">*</span>
+                    </label>
+                    <div class="select-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg>
+                        <select asp-for="NewIR.Email" class="form-control" required asp-items="Model.EmployeeEmails">
+                            <option value="">-- Select Employee Email --</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="NewIR.Email" class="validation-message"></span>
+                </div>
+            </div>
+
+            <!-- Incident Details Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                    </svg>
+                    <h3>Incident Details</h3>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="NewIR.CaseType">
+                            Case Type
+                            <span class="required">*</span>
+                        </label>
+                        <div class="select-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                            <select asp-for="NewIR.CaseType" class="form-control" required>
+                                <option value="">-- Select Case Type --</option>
+                                <option value="Lateness">⏰ Lateness</option>
+                                <option value="Absenteeism">📅 Absenteeism</option>
+                                <option value="Misconduct">⚠️ Misconduct</option>
+                                <option value="Performance Issue">📉 Performance Issue</option>
+                                <option value="Policy Violation">📋 Policy Violation</option>
+                                <option value="Other">🔹 Other</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="NewIR.CaseType" class="validation-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="NewIR.DateFiled">
+                            Date Filed
+                            <span class="required">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" />
+                            </svg>
+                            <input asp-for="NewIR.DateFiled" class="form-control" type="date" required />
+                        </div>
+                        <span asp-validation-for="NewIR.DateFiled" class="validation-message"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewIR.Description">
+                        Description
+                        <span class="required">*</span>
+                    </label>
+                    <div class="textarea-wrapper">
+                        <textarea asp-for="NewIR.Description" class="form-control" rows="5" required
+                                  placeholder="Provide detailed description of the incident..."></textarea>
+                        <span class="char-count" id="descCharCount">0 / 1000</span>
+                    </div>
+                    <span asp-validation-for="NewIR.Description" class="validation-message"></span>
+                    <p class="field-hint">Include dates, times, witnesses, and specific details</p>
+                </div>
+            </div>
+
+            <!-- Resolution Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                    </svg>
+                    <h3>Resolution & Outcome</h3>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewIR.Outcome">Outcome / Resolution</label>
+                    <div class="textarea-wrapper">
+                        <textarea asp-for="NewIR.Outcome" class="form-control" rows="4"
+                                  placeholder="Describe actions taken, warnings issued, or resolutions..."></textarea>
+                        <span class="char-count" id="outcomeCharCount">0 / 500</span>
+                    </div>
+                    <span asp-validation-for="NewIR.Outcome" class="validation-message"></span>
+                    <p class="field-hint">Optional - can be filled in later</p>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NewIR.FiledBy">
+                        Filed By
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                        <input asp-for="NewIR.FiledBy" class="form-control" required
+                               placeholder="Your name or HR representative name" />
+                    </div>
+                    <span asp-validation-for="NewIR.FiledBy" class="validation-message"></span>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <a href="/admin/employee_relations" class="btn-cancel">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                    Cancel
+                </a>
+                <button type="submit" class="btn-submit">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                    </svg>
+                    Submit Incident Report
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Information Card -->
+    <div class="info-card">
+        <div class="info-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+            </svg>
+            <h4>Important Guidelines</h4>
+        </div>
+        <ul class="info-list">
+            <li>All incident reports are confidential and stored securely</li>
+            <li>Be objective and factual in your descriptions</li>
+            <li>Include specific dates, times, and witnesses when applicable</li>
+            <li>Multiple incidents may lead to progressive disciplinary action</li>
+            <li>Employees should be notified of incidents filed against them</li>
+        </ul>
+    </div>
 </div>
+
+<script>
+    // Character counter for Description
+    const descTextarea = document.querySelector('textarea[name="NewIR.Description"]');
+    const descCounter = document.getElementById('descCharCount');
+    if (descTextarea && descCounter) {
+        descTextarea.addEventListener('input', function() {
+            const length = this.value.length;
+            descCounter.textContent = length + ' / 1000';
+            if (length > 1000) {
+                descCounter.style.color = '#ef4444';
+            } else {
+                descCounter.style.color = '#6b7280';
+            }
+        });
+    }
+
+    // Character counter for Outcome
+    const outcomeTextarea = document.querySelector('textarea[name="NewIR.Outcome"]');
+    const outcomeCounter = document.getElementById('outcomeCharCount');
+    if (outcomeTextarea && outcomeCounter) {
+        outcomeTextarea.addEventListener('input', function() {
+            const length = this.value.length;
+            outcomeCounter.textContent = length + ' / 500';
+            if (length > 500) {
+                outcomeCounter.style.color = '#ef4444';
+            } else {
+                outcomeCounter.style.color = '#6b7280';
+            }
+        });
+    }
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

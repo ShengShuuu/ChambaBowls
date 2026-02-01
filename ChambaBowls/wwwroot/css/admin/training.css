@@ -1,0 +1,200 @@
+﻿body {
+    background: #f9fafb;
+    font-family: 'Segoe UI', sans-serif;
+    color: #1f2937;
+}
+
+/* CONTAINER */
+.training-container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 2rem;
+}
+
+/* HEADER */
+.page-header {
+    margin-bottom: 2rem;
+}
+
+    .page-header h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+.subtitle {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+/* CARD */
+.training-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+    .training-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+.card-header {
+    padding: 1.2rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.gradient-blue {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.gradient-gray {
+    background: linear-gradient(135deg, #374151, #1f2937);
+}
+
+.card-body {
+    padding: 1.8rem;
+}
+
+/* FORM GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+    .form-group.full {
+        grid-column: span 2;
+    }
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #374151;
+}
+
+/* INPUTS */
+.form-control {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    font-size: 0.95rem;
+    transition: 0.2s ease;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+    }
+
+/* BUTTONS */
+.btn-submit {
+    padding: 0.9rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+    .btn-submit.primary {
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        color: white;
+    }
+
+    .btn-submit.success {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+    }
+
+/* TABLE */
+.table-container {
+    overflow-x: auto;
+}
+
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .records-table th {
+        text-align: left;
+        padding: 1rem;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        border-bottom: 2px solid #e5e7eb;
+        color: #6b7280;
+    }
+
+    .records-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .records-table tr:hover {
+        background: #f9fafb;
+    }
+
+/* STATUS BADGES */
+.status-badge {
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+    .status-badge.completed {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .status-badge.pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+/* ACTION BUTTON */
+.btn-action.complete {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: none;
+    background: #10b981;
+    color: white;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .btn-action.complete:hover {
+        background: #059669;
+    }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: span 1;
+    }
+}

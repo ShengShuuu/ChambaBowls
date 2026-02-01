@@ -1,0 +1,132 @@
+﻿@page
+@model ChambaBowls.Pages.User.user_calendarModel
+@{
+    ViewData["Title"] = "Calendar";
+}
+
+<link rel="stylesheet" href="~/css/user/user_calendar.css" asp-append-version="true" />
+
+<div class="calendar-container">
+    <!-- Header -->
+    <div class="calendar-header">
+        <h1>Calendar</h1>
+        <p>View holidays and announcements</p>
+        <div class="year-display">@Model.SelectedYear</div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="calendar-nav">
+        <a href="?year=@(Model.SelectedYear - 1)" class="nav-btn nav-prev">Previous Year</a>
+        <span class="nav-year">@Model.SelectedYear</span>
+        <a href="?year=@(Model.SelectedYear + 1)" class="nav-btn nav-next">Next Year</a>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="calendar-content">
+        <!-- Holidays Section -->
+        <div class="section-card holidays-card">
+            <div class="section-header">
+                <h2>Holidays</h2>
+                <span class="badge">@Model.Holidays.Count()</span>
+            </div>
+
+            @if (Model.Holidays != null && Model.Holidays.Any())
+            {
+                <div class="holidays-list">
+                    @foreach (var holiday in Model.Holidays)
+                    {
+                        <div class="holiday-item">
+                            <div class="holiday-date">
+                                <span class="date-day">@holiday.Date.Day</span>
+                                <span class="date-month">@holiday.Date.ToString("MMM")</span>
+                            </div>
+                            <div class="holiday-info">
+                                <h3>@holiday.Name</h3>
+                                <p>@holiday.Date.ToString("dddd, MMMM dd, yyyy")</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <p>No holidays scheduled for @Model.SelectedYear</p>
+                </div>
+            }
+        </div>
+
+        <!-- Announcements Section -->
+        <div class="section-card announcements-card">
+            <div class="section-header">
+                <h2>Announcements</h2>
+                <span class="badge">@Model.Announcements.Count()</span>
+            </div>
+
+            @if (Model.Announcements != null && Model.Announcements.Any())
+            {
+                <div class="announcements-list">
+                    @foreach (var announcement in Model.Announcements)
+                    {
+                        <div class="announcement-item">
+                            <div class="announcement-date-range">
+                                <span class="date-start">@announcement.StartDate.ToString("MMM dd")</span>
+                                @if (announcement.EndDate.HasValue)
+                                {
+                                    <span class="date-separator">to</span>
+                                    <span class="date-end">@announcement.EndDate.Value.ToString("MMM dd")</span>
+                                }
+                            </div>
+                            <div class="announcement-content">
+                                <h3>@announcement.Title</h3>
+                                @if (!string.IsNullOrEmpty(announcement.Description))
+                                {
+                                    <p>@announcement.Description</p>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <p>No announcements for @Model.SelectedYear</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Calendar Grid (Optional Month View) -->
+    <div class="calendar-grid">
+        <div class="grid-header">
+            <h2>@Model.SelectedYear Calendar Overview</h2>
+        </div>
+
+        <div class="months-grid">
+            @foreach (var month in Enumerable.Range(1, 12))
+            {
+                <div class="month-card">
+                    <div class="month-name">@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(month)</div>
+                    <div class="month-days">
+                        @{
+                            var daysInMonth = System.DateTime.DaysInMonth(Model.SelectedYear, month);
+                        }
+                        @foreach (var day in Enumerable.Range(1, daysInMonth))
+                        {
+                            var currentDate = new System.DateTime(Model.SelectedYear, month, day);
+                            var isHoliday = Model.Holidays.Any(h => h.Date.Date == currentDate.Date);
+                            var isAnnouncement = Model.Announcements.Any(a =>
+                            currentDate.Date >= a.StartDate.Date &&
+                            (!a.EndDate.HasValue || currentDate.Date <= a.EndDate.Value.Date));
+
+                            <div class="day-cell @(isHoliday ? "is-holiday" : "") @(isAnnouncement ? "is-announcement" : "")">
+                                @day
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

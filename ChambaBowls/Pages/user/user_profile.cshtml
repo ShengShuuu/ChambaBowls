@@ -1,73 +1,124 @@
 ﻿@page
 @model ChambaBowls.Pages.user.user_profileModel
+@{
+    ViewData["Title"] = "Profile";
+}
 
-<h2>My Profile</h2>
+<link rel="stylesheet" href="~/css/user/user_profile.css" asp-append-version="true" />
 
-<!-- Profile Information -->
-<div class="card mb-4">
-    <div class="card-header"><strong>Profile Information</strong></div>
-    <div class="card-body">
-        <table class="table table-bordered">
-            <tr>
-                <th>Email</th>
-                <td>@Model.User.Email</td>
-            </tr>
-            <tr>
-                <th>Job Title</th>
-                <td>@Model.User.JobTitle</td>
-            </tr>
-            <tr>
-                <th>System Role</th>
-                <td>@Model.User.SystemRole</td>
-            </tr>
-        </table>
+<div class="profile-container">
+    <!-- Header -->
+    <div class="header-card">
+        <div class="profile-header">
+            <div class="avatar-large">
+                @(!string.IsNullOrEmpty(Model.CurrentUser.Email) ? Model.CurrentUser.Email.Substring(0, 1).ToUpper() : "U")
+            </div>
+            <div class="header-info">
+                <h1>My Profile</h1>
+                <p>@Model.CurrentUser.Email</p>
+                <p class="role-badge">@Model.CurrentUser.SystemRole</p>
+            </div>
+        </div>
     </div>
-</div>
 
-<!-- Update Personal Details -->
-<div class="card mb-4">
-    <div class="card-header"><strong>Update Personal Details</strong></div>
-    <div class="card-body">
-        <form method="post" asp-page-handler="UpdateDetails">
-            <div class="mb-3">
-                <input type="text" name="JobTitle" class="form-control" value="@Model.User.JobTitle" placeholder="Job Title" />
+    <!-- Profile Information -->
+    <div class="card-grid">
+        <div class="info-card">
+            <div class="card-header">
+                <h2>Profile Information</h2>
             </div>
-            <div class="mb-3">
-                <input type="text" name="PhoneNumber" class="form-control" value="@Model.User.PhoneNumber" placeholder="Phone Number" />
+            <div class="card-body">
+                <div class="info-group">
+                    <div class="info-item">
+                        <span class="info-label">Email Address</span>
+                        <span class="info-value">@Model.CurrentUser.Email</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Job Title</span>
+                        <span class="info-value">@(!string.IsNullOrEmpty(Model.CurrentUser.JobTitle) ? Model.CurrentUser.JobTitle : "Not set")</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">System Role</span>
+                        <span class="role-tag">@Model.CurrentUser.SystemRole</span>
+                    </div>
+                </div>
             </div>
-            <div class="mb-3">
-                <input type="text" name="Address" class="form-control" value="@Model.User.Address" placeholder="Address" />
-            </div>
-            <button type="submit" class="btn btn-primary">Update Details</button>
-        </form>
-    </div>
-</div>
+        </div>
 
-<!-- Change Password -->
-<div class="card mb-4">
-    <div class="card-header"><strong>Change Password</strong></div>
-    <div class="card-body">
-        <form method="post" asp-page-handler="ChangePassword">
-            <div class="mb-3">
-                <input type="password" name="CurrentPassword" class="form-control" placeholder="Current Password" required />
+        <!-- Update Personal Details -->
+        <div class="form-card">
+            <div class="card-header">
+                <h2>Update Personal Details</h2>
             </div>
-            <div class="mb-3">
-                <input type="password" name="NewPassword" class="form-control" placeholder="New Password" required />
+            <div class="card-body">
+                <form method="post" asp-page-handler="UpdateDetails" class="form-group">
+                    <div class="form-field">
+                        <label>Job Title</label>
+                        <input type="text" name="JobTitle" class="form-control" value="@Model.CurrentUser.JobTitle" placeholder="Enter job title" />
+                    </div>
+                    <div class="form-field">
+                        <label>Phone Number</label>
+                        <input type="text" name="PhoneNumber" class="form-control" value="@Model.CurrentUser.PhoneNumber" placeholder="Enter phone number" />
+                    </div>
+                    <div class="form-field">
+                        <label>Address</label>
+                        <input type="text" name="Address" class="form-control" value="@Model.CurrentUser.Address" placeholder="Enter address" />
+                    </div>
+                    <button type="submit" class="btn-primary">Update Details</button>
+                </form>
             </div>
-            <div class="mb-3">
-                <input type="password" name="ConfirmPassword" class="form-control" placeholder="Confirm New Password" required />
-            </div>
-            <button type="submit" class="btn btn-warning">Change Password</button>
-        </form>
+        </div>
     </div>
-</div>
 
-<!-- Request Reset Instructions -->
-<div class="card mt-4">
-    <div class="card-header"><strong>Password Reset</strong></div>
-    <div class="card-body">
-        <form method="post" asp-page-handler="RequestReset">
-            <button type="submit" class="btn btn-secondary">Send Reset Instructions</button>
-        </form>
+    <!-- Security Section -->
+    <div class="security-section">
+        <h2>Security Settings</h2>
+
+        <div class="card-grid">
+            <!-- Change Password -->
+            <div class="form-card">
+                <div class="card-header">
+                    <h3>Change Password</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="ChangePassword" class="form-group">
+                        <div class="form-field">
+                            <label>Current Password</label>
+                            <input type="password" name="CurrentPassword" class="form-control" placeholder="Enter current password" required />
+                        </div>
+                        <div class="form-field">
+                            <label>New Password</label>
+                            <input type="password" name="NewPassword" class="form-control" placeholder="Enter new password" required />
+                        </div>
+                        <div class="form-field">
+                            <label>Confirm New Password</label>
+                            <input type="password" name="ConfirmPassword" class="form-control" placeholder="Confirm new password" required />
+                        </div>
+                        <button type="submit" class="btn-warning">Change Password</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Request Reset Instructions -->
+            <div class="form-card">
+                <div class="card-header">
+                    <h3>Password Reset</h3>
+                </div>
+                <div class="card-body">
+                    <p class="reset-info">Need to reset your password? We'll send you a link to reset it.</p>
+                    <form method="post" asp-page-handler="RequestReset">
+                        <button type="submit" class="btn-secondary">Send Reset Instructions</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <!-- Profile Completion Note -->
+    @if (!Model.IsProfileComplete)
+    {
+        <div class="alert-message">
+            <p>Please complete your profile information to enable attendance features.</p>
+        </div>
+    }
 </div>

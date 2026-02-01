@@ -1,0 +1,460 @@
+﻿:root {
+    --primary: linear-gradient(135deg, #CC7343, #b86436);
+    --primary-solid: #CC7343;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --light: #f9fafb;
+    --dark: #1f2937;
+    --border: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f3ff 0%, #faf5f0 100%);
+    min-height: 100vh;
+    padding: 20px 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.training-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header Card */
+.header-card {
+    background: var(--primary);
+    border-radius: 16px;
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(204, 115, 67, 0.2);
+    text-align: center;
+    color: white;
+}
+
+    .header-card h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .header-card p {
+        font-size: 1rem;
+        opacity: 0.95;
+    }
+
+/* Progress Card */
+.progress-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border);
+}
+
+    .progress-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+    }
+
+.progress-stat {
+    background: linear-gradient(135deg, rgba(204, 115, 67, 0.1), rgba(184, 100, 54, 0.1));
+    color: #CC7343;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.progress-body {
+    display: grid;
+    gap: 20px;
+}
+
+.progress-text {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+    .progress-text strong {
+        color: var(--dark);
+        font-weight: 700;
+    }
+
+.progress-bar-container {
+    height: 40px;
+    background: #f3f4f6;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success), #059669);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+.progress-text-bar {
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stat-item {
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+    .stat-value.completed {
+        color: var(--success);
+    }
+
+    .stat-value.pending {
+        color: var(--warning);
+    }
+
+/* Trainings Card */
+.trainings-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border);
+}
+
+    .card-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+    }
+
+.badge {
+    background: linear-gradient(135deg, #CC7343, #b86436);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Trainings Grid */
+.trainings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.training-card {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px solid var(--border);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+    .training-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary-solid);
+    }
+
+    .training-card.completed {
+        background: rgba(16, 185, 129, 0.05);
+        border-color: var(--success);
+    }
+
+.training-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+    .training-header h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+    }
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+    .status-badge.pending {
+        background: rgba(245, 158, 11, 0.2);
+        color: #92400e;
+    }
+
+    .status-badge.completed {
+        background: rgba(16, 185, 129, 0.2);
+        color: #065f46;
+    }
+
+    .status-badge.inprogress {
+        background: rgba(59, 130, 246, 0.2);
+        color: #1e40af;
+    }
+
+.training-description {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.training-dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.date-item {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.date-label {
+    display: block;
+    color: #9ca3af;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.date-value {
+    display: block;
+    color: var(--dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.deadline-info {
+    background: rgba(34, 197, 94, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.deadline-warning {
+    background: rgba(239, 68, 68, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.deadline-text {
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.training-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.completion-date {
+    color: var(--success);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+}
+
+.mark-form {
+    margin: 0;
+}
+
+.btn-complete {
+    width: 100%;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, var(--success), #059669);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+    .btn-complete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+.completed-badge {
+    background: var(--success);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #9ca3af;
+}
+
+    .empty-state p {
+        font-size: 1rem;
+        margin: 0;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-card {
+        padding: 30px 20px;
+    }
+
+        .header-card h1 {
+            font-size: 1.8rem;
+        }
+
+    .progress-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .progress-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .trainings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .training-dates {
+        grid-template-columns: 1fr;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-card {
+        padding: 20px 15px;
+    }
+
+        .header-card h1 {
+            font-size: 1.5rem;
+        }
+
+        .header-card p {
+            font-size: 0.9rem;
+        }
+
+    .progress-card,
+    .trainings-card {
+        padding: 20px;
+    }
+
+    .training-card {
+        padding: 15px;
+    }
+
+    .training-header h3 {
+        font-size: 1rem;
+    }
+
+    .training-description {
+        font-size: 0.85rem;
+    }
+
+    .date-value {
+        font-size: 0.85rem;
+    }
+
+    .btn-complete {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+}

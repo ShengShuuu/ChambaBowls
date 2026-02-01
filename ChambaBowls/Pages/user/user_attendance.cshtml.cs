@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using ChambaBowls.Data;
@@ -7,6 +8,7 @@ using System.Security.Claims;
 
 namespace ChambaBowls.Pages.user
 {
+    [Authorize(Roles = "Employee")] // ? Only Employees can access
     public class user_attendanceModel : PageModel
     {
         private readonly ChambaBowlsContext _context;
@@ -19,21 +21,27 @@ namespace ChambaBowls.Pages.user
         public AttendanceLog? LatestLog { get; set; }
         public List<AttendanceLog> RecentLogs { get; set; } = new();
 
-        public async Task OnGetAsync()
+        // ===============================
+        // GET CURRENT USER ID FROM CLAIMS
+        // ===============================
+        private int CurrentUserId
         {
-            // Get logged-in user's email from claims
-            var userEmail = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
-            if (string.IsNullOrEmpty(userEmail))
+            get
             {
-                // No email claim found
-                return;
+                var claim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                return int.TryParse(claim, out int id) ? id : 0;
             }
+        }
 
-            // Find the user in your Users table
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == userEmail);
+        // ===============================
+        // ON GET
+        // ===============================
+        public async Task<IActionResult> OnGetAsync()
+        {
+            var user = await _context.Users.FindAsync(CurrentUserId);
             if (user == null)
             {
-                return;
+                return Unauthorized();
             }
 
             var userId = user.Id;
@@ -48,17 +56,16 @@ namespace ChambaBowls.Pages.user
                 .Where(a => a.UserId == userId && a.Date >= sevenDaysAgo)
                 .OrderByDescending(a => a.Date)
                 .ToListAsync();
+
+            return Page();
         }
 
+        // ===============================
+        // POST ACTION (TimeIn / TimeOut)
+        // ===============================
         public async Task<IActionResult> OnPostAsync(string action)
         {
-            var userEmail = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
-            if (string.IsNullOrEmpty(userEmail))
-            {
-                return Unauthorized();
-            }
-
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == userEmail);
+            var user = await _context.Users.FindAsync(CurrentUserId);
             if (user == null)
             {
                 return Unauthorized();

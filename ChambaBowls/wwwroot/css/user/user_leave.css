@@ -1,0 +1,348 @@
+﻿:root {
+    --primary: linear-gradient(135deg, #CC7343, #b86436);
+    --primary-solid: #CC7343;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --light: #f9fafb;
+    --dark: #1f2937;
+    --border: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f3ff 0%, #faf5f0 100%);
+    min-height: 100vh;
+    padding: 20px 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.leave-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header Card */
+.header-card {
+    background: var(--primary);
+    border-radius: 16px;
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(204, 115, 67, 0.2);
+    text-align: center;
+    color: white;
+}
+
+    .header-card h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .header-card p {
+        font-size: 1rem;
+        opacity: 0.95;
+    }
+
+/* Form Card */
+.form-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+    .form-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 25px;
+    }
+
+.leave-form {
+    display: grid;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .form-group label {
+        font-weight: 600;
+        color: var(--dark);
+        font-size: 0.95rem;
+    }
+
+.form-select,
+.form-control {
+    padding: 12px 15px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background: white;
+    color: var(--dark);
+}
+
+    .form-select:focus,
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-solid);
+        box-shadow: 0 0 0 3px rgba(204, 115, 67, 0.1);
+    }
+
+.btn-submit {
+    padding: 12px 30px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(204, 115, 67, 0.3);
+    width: 100%;
+}
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(204, 115, 67, 0.4);
+    }
+
+    .btn-submit:active {
+        transform: translateY(0);
+    }
+
+/* Table Card */
+.table-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+    .table-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+    }
+
+.record-count {
+    background: #f3f4f6;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+/* Table */
+.leave-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+    .leave-table thead {
+        background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+        border-bottom: 2px solid var(--border);
+    }
+
+    .leave-table th {
+        padding: 16px;
+        text-align: left;
+        font-weight: 600;
+        color: var(--dark);
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+
+    .leave-table td {
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .leave-table tbody tr:hover {
+        background: #f9fafb;
+    }
+
+    .leave-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+/* Leave Type Badge */
+.leave-type-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+}
+
+    .leave-type-badge.sick {
+        background: rgba(239, 68, 68, 0.1);
+        color: #991b1b;
+    }
+
+    .leave-type-badge.vacation {
+        background: rgba(34, 197, 94, 0.1);
+        color: #15803d;
+    }
+
+    .leave-type-badge.emergency {
+        background: rgba(245, 158, 11, 0.1);
+        color: #92400e;
+    }
+
+/* Date Cell */
+.date-cell {
+    color: var(--dark);
+    font-weight: 500;
+}
+
+/* Days Badge */
+.days-badge {
+    display: inline-block;
+    background: rgba(204, 115, 67, 0.1);
+    color: #CC7343;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+}
+
+    .status-badge.approved {
+        background: rgba(16, 185, 129, 0.1);
+        color: #065f46;
+    }
+
+    .status-badge.pending {
+        background: rgba(245, 158, 11, 0.1);
+        color: #92400e;
+    }
+
+    .status-badge.rejected {
+        background: rgba(239, 68, 68, 0.1);
+        color: #991b1b;
+    }
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #9ca3af;
+}
+
+    .empty-state p {
+        font-size: 1rem;
+        margin: 0;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-card {
+        padding: 30px 20px;
+    }
+
+        .header-card h1 {
+            font-size: 1.8rem;
+        }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-card,
+    .table-card {
+        padding: 20px;
+    }
+
+    .leave-table {
+        font-size: 0.85rem;
+    }
+
+        .leave-table th,
+        .leave-table td {
+            padding: 12px;
+        }
+}
+
+@media (max-width: 480px) {
+    .header-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .table-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .leave-table {
+        font-size: 0.75rem;
+    }
+
+        .leave-table th,
+        .leave-table td {
+            padding: 8px;
+        }
+
+    .leave-type-badge,
+    .status-badge {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+}

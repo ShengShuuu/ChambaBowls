@@ -5,9 +5,11 @@ using ChambaBowls.Models;
 using Microsoft.EntityFrameworkCore;
 using ClosedXML.Excel;
 using System.IO;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ChambaBowls.Pages.admin
 {
+    [Authorize(Roles = "Admin")] // ✅ Only Admins can access
     public class attendanceModel : PageModel
     {
         private readonly ChambaBowlsContext _context;

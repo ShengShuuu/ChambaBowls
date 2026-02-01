@@ -1,96 +1,147 @@
 ﻿@page
 @model ChambaBowls.Pages.admin.trainingModel
 @{
-    ViewBag.Title = "Training";
+    ViewBag.Title = "Training Management";
 }
 
-<h2>Training Management</h2>
+<link rel="stylesheet" href="~/css/admin/training.css" asp-append-version="true" />
 
-<!-- Create Training Program -->
-<div class="card mb-4">
-    <div class="card-header"><strong>Create Training Program</strong></div>
-    <div class="card-body">
-        <form method="post" asp-page-handler="CreateTraining">
-            <div class="mb-3">
-                <input type="text" name="Title" class="form-control" placeholder="Training Title" required />
-            </div>
-            <div class="mb-3">
-                <textarea name="Description" class="form-control" placeholder="Training Description" required></textarea>
-            </div>
-            <div class="mb-3">
-                <input type="date" name="StartDate" class="form-control" required />
-            </div>
-            <div class="mb-3">
-                <input type="date" name="EndDate" class="form-control" required />
-            </div>
-            <button type="submit" class="btn btn-primary">Create Training</button>
-        </form>
-    </div>
-</div>
+<div class="training-container">
 
-<!-- Assign Training -->
-<div class="card mb-4">
-    <div class="card-header"><strong>Assign Training to Employee</strong></div>
-    <div class="card-body">
-        <form method="post" asp-page-handler="AssignTraining">
-            <div class="mb-3">
-                <label class="form-label">Select Training</label>
-                <select name="trainingId" class="form-select">
-                    @foreach (var training in Model.Trainings)
-                    {
-                        <option value="@training.Id">@training.Title</option>
-                    }
-                </select>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Select Employee</label>
-                <select name="userId" class="form-select">
-                    @foreach (var user in Model.Users)
-                    {
-                        <option value="@user.Id">@user.Email (@user.JobTitle)</option>
-                    }
-                </select>
-            </div>
-            <button type="submit" class="btn btn-success">Assign</button>
-        </form>
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div>
+            <h2>🎓 Training Management</h2>
+            <p class="subtitle">Create programs, assign employees, and track progress</p>
+        </div>
     </div>
-</div>
 
-<!-- Training Records -->
-<div class="card mt-4">
-    <div class="card-header"><strong>Training Records</strong></div>
-    <div class="card-body">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Employee</th>
-                    <th>Training</th>
-                    <th>Status</th>
-                    <th>Completion Date</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var record in Model.TrainingRecords)
-                {
-                    <tr>
-                        <td>@record.User.Email</td>
-                        <td>@record.Training.Title</td>
-                        <td>@record.Status</td>
-                        <td>@(record.CompletionDate?.ToString("MM/dd/yyyy") ?? "-")</td>
-                        <td>
-                            @if (record.Status != "Completed")
-                            {
-                                <form method="post" asp-page-handler="MarkCompleted" class="d-inline">
-                                    <input type="hidden" name="recordId" value="@record.Id" />
-                                    <button type="submit" class="btn btn-sm btn-success">Mark Completed</button>
-                                </form>
-                            }
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <!-- CREATE TRAINING -->
+    <div class="training-card">
+        <div class="card-header gradient-blue">
+            <h3>Create Training Program</h3>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-page-handler="CreateTraining" class="form-grid">
+
+                <div class="form-group full">
+                    <label>Training Title</label>
+                    <input type="text" name="Title" class="form-control" required />
+                </div>
+
+                <div class="form-group full">
+                    <label>Description</label>
+                    <textarea name="Description" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" name="StartDate" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" name="EndDate" class="form-control" required />
+                </div>
+
+                <div class="form-group full">
+                    <button type="submit" class="btn-submit primary">
+                        Create Training
+                    </button>
+                </div>
+
+            </form>
+        </div>
     </div>
-</div>
+
+    <!-- ASSIGN TRAINING -->
+    <div class="training-card">
+        <div class="card-header gradient-green">
+            <h3>Assign Training to Employee</h3>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-page-handler="AssignTraining" class="form-grid">
+
+                <div class="form-group">
+                    <label>Select Training</label>
+                    <select name="trainingId" class="form-control">
+                        @foreach (var training in Model.Trainings)
+                        {
+                            <option value="@training.Id">@training.Title</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Employee</label>
+                    <select name="userId" class="form-control">
+                        @foreach (var user in Model.Users)
+                        {
+                            <option value="@user.Id">@user.Email (@user.JobTitle)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <button type="submit" class="btn-submit success">
+                        Assign Training
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- TRAINING RECORDS -->
+    <div class="training-card">
+        <div class="card-header gradient-gray">
+            <h3>Training Records</h3>
+        </div>
+        <div class="card-body">
+
+            <div class="table-container">
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Training</th>
+                            <th>Status</th>
+                            <th>Completion Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in Model.TrainingRecords)
+                        {
+                            <tr>
+                                <td>@record.User.Email</td>
+                                <td>@record.Training.Title</td>
+                                <td>
+                                    <span class="status-badge @record.Status.ToLower()">
+                                        @record.Status
+                                    </span>
+                                </td>
+                                <td>
+                                    @(record.CompletionDate?.ToString("MMM dd, yyyy") ?? "-")
+                                </td>
+                                <td>
+                                    @if (record.Status != "Completed")
+                                    {
+                                        <form method="post" asp-page-handler="MarkCompleted" class="inline-form">
+                                            <input type="hidden" name="recordId" value="@record.Id" />
+                                            <button type="submit" class="btn-action complete">
+                                                Mark Completed
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
 </div>

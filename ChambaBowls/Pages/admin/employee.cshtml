@@ -3,63 +3,286 @@
 @{
     ViewBag.Title = "Employees";
 }
+<link rel="stylesheet" href="~/css/admin/employee.css" asp-append-version="true" />
 
-<h2>Employee List</h2>
-
-<!-- Search and Filter -->
-<form method="get" class="row mb-3">
-    <div class="col-md-6">
-        <input type="text" name="search" value="@Model.SearchTerm" class="form-control" placeholder="Search by email or role" />
+<div class="employee-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h2>👥 Employees</h2>
+            <p class="subtitle">Manage and view all employees</p>
+        </div>
+        <div class="header-stats">
+            <div class="stat-badge">
+                <span class="stat-number">@Model.PagedUsers.Count()</span>
+                <span class="stat-label">Total Employees</span>
+            </div>
+        </div>
     </div>
-    <div class="col-md-4">
-        <select name="jobTitle" class="form-select">
-            <option value="">-- Filter by Job Title --</option>
-            @foreach (var title in Model.JobTitles)
+
+    <!-- Search and Filter Card -->
+    <div class="filter-card">
+        <div class="filter-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+            <h3>Search & Filter</h3>
+        </div>
+        <form method="get" class="filter-form">
+            <div class="filter-group search">
+                <label>Search</label>
+                <div class="search-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <input type="text" name="search" value="@Model.SearchTerm" placeholder="Search by email or role..." />
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>Job Title</label>
+                <select name="jobTitle">
+                    <option value="">All Job Titles</option>
+                    @foreach (var title in Model.JobTitles)
+                    {
+                        <option value="@title" selected="@(Model.SelectedJobTitle == title)">@title</option>
+                    }
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button type="submit" class="btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z" />
+                    </svg>
+                    Apply Filters
+                </button>
+                @if (!string.IsNullOrEmpty(Model.SearchTerm) || !string.IsNullOrEmpty(Model.SelectedJobTitle))
+                {
+                    <a href="/admin/employee" class="btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                        </svg>
+                        Clear
+                    </a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <!-- View Toggle -->
+    <div class="view-controls">
+        <div class="view-toggle">
+            <button class="toggle-btn active" data-view="grid" onclick="switchView('grid')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M4 11h5V5H4v6zm0 7h5v-6H4v6zm6 0h5v-6h-5v6zm6 0h5v-6h-5v6zm-6-7h5V5h-5v6zm6-6v6h5V5h-5z" />
+                </svg>
+                Grid
+            </button>
+            <button class="toggle-btn" data-view="list" onclick="switchView('list')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z" />
+                </svg>
+                List
+            </button>
+        </div>
+        <div class="results-info">
+            Showing @Model.PagedUsers.Count() of @Model.TotalPages employees
+        </div>
+    </div>
+
+    <!-- Grid View (Default) -->
+    <div id="gridView" class="employees-grid">
+        @if (Model.PagedUsers != null && Model.PagedUsers.Any())
+        {
+            @foreach (var user in Model.PagedUsers)
             {
-                <option value="@title" selected="@(Model.SelectedJobTitle == title)">
-                    @title
-                </option>
+                <div class="employee-card">
+                    <div class="card-avatar">
+                        <div class="avatar">
+                            @user.Email.Substring(0, 1).ToUpper()
+                        </div>
+                        <div class="role-badge @GetRoleClass(user.SystemRole)">
+                            @GetRoleIcon(user.SystemRole)
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h4>@user.Email.Split('@')[0]</h4>
+                        <p class="email">@user.Email</p>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span class="detail-label">System Role</span>
+                            <span class="detail-value role @GetRoleClass(user.SystemRole)">@user.SystemRole</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Job Title</span>
+                            <span class="detail-value">@(string.IsNullOrEmpty(user.JobTitle) ? "Not assigned" : user.JobTitle)</span>
+                        </div>
+                    </div>
+                </div>
             }
-        </select>
-    </div>
-    <div class="col-md-2">
-        <button type="submit" class="btn btn-primary w-100">Apply</button>
-    </div>
-</form>
-
-<!-- Employee Table -->
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Email</th>
-            <th>System Role</th>
-            <th>Job Title</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var user in Model.PagedUsers)
-        {
-            <tr>
-                <td>@user.Email</td>
-                <td>@user.SystemRole</td>
-                <td>@user.JobTitle</td>
-            </tr>
         }
-    </tbody>
-</table>
-
-<!-- Pagination Controls -->
-<nav aria-label="Employee pagination">
-    <ul class="pagination">
-        @for (int i = 1; i <= Model.TotalPages; i++)
+        else
         {
-            <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
-                <a class="page-link"
-                   asp-page="employee"
-                   asp-route-search="@Model.SearchTerm"
-                   asp-route-jobTitle="@Model.SelectedJobTitle"
-                   asp-route-page="@i">@i</a>
-            </li>
+            <div class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                </svg>
+                <h3>No employees found</h3>
+                <p>Try adjusting your search or filters</p>
+            </div>
         }
-    </ul>
-</nav>
+    </div>
+
+    <!-- List View (Hidden by default) -->
+    <div id="listView" class="employees-list" style="display: none;">
+        @if (Model.PagedUsers != null && Model.PagedUsers.Any())
+        {
+            <div class="table-container">
+                <table class="employee-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Email</th>
+                            <th>System Role</th>
+                            <th>Job Title</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model.PagedUsers)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar">
+                                            @user.Email.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <span>@user.Email.Split('@')[0]</span>
+                                    </div>
+                                </td>
+                                <td>@user.Email</td>
+                                <td>
+                                    <span class="role-badge-small @GetRoleClass(user.SystemRole)">
+                                        @user.SystemRole
+                                    </span>
+                                </td>
+                                <td>@(string.IsNullOrEmpty(user.JobTitle) ? "Not assigned" : user.JobTitle)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination -->
+    @if (Model.TotalPages > 1)
+    {
+        <div class="pagination-container">
+            <nav class="pagination">
+                @if (Model.CurrentPage > 1)
+                {
+                    <a class="page-link prev"
+                       asp-page="employee"
+                       asp-route-search="@Model.SearchTerm"
+                       asp-route-jobTitle="@Model.SelectedJobTitle"
+                       asp-route-page="@(Model.CurrentPage - 1)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                        </svg>
+                        Previous
+                    </a>
+                }
+
+                <div class="page-numbers">
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        @if (i == 1 || i == Model.TotalPages || (i >= Model.CurrentPage - 2 && i <= Model.CurrentPage + 2))
+                        {
+                            <a class="page-number @(Model.CurrentPage == i ? "active" : "")"
+                               asp-page="employee"
+                               asp-route-search="@Model.SearchTerm"
+                               asp-route-jobTitle="@Model.SelectedJobTitle"
+                               asp-route-page="@i">
+                                @i
+                            </a>
+                        }
+                        else if (i == Model.CurrentPage - 3 || i == Model.CurrentPage + 3)
+                        {
+                            <span class="page-ellipsis">...</span>
+                        }
+                    }
+                </div>
+
+                @if (Model.CurrentPage < Model.TotalPages)
+                {
+                    <a class="page-link next"
+                       asp-page="employee"
+                       asp-route-search="@Model.SearchTerm"
+                       asp-route-jobTitle="@Model.SelectedJobTitle"
+                       asp-route-page="@(Model.CurrentPage + 1)">
+                        Next
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                        </svg>
+                    </a>
+                }
+            </nav>
+        </div>
+    }
+</div>
+
+@functions {
+    public string GetRoleClass(string role)
+    {
+        return role switch
+        {
+            "Admin" => "role-admin",
+            "HR" => "role-hr",
+            "Employee" => "role-employee",
+            _ => "role-default"
+        };
+    }
+
+    public string GetRoleIcon(string role)
+    {
+        return role switch
+        {
+            "Admin" => "⚡",
+            "HR" => "👔",
+            "Employee" => "👤",
+            _ => "●"
+        };
+    }
+}
+
+<script>
+    function switchView(view) {
+        const gridView = document.getElementById('gridView');
+        const listView = document.getElementById('listView');
+        const buttons = document.querySelectorAll('.toggle-btn');
+
+        buttons.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.dataset.view === view) {
+                btn.classList.add('active');
+            }
+        });
+
+        if (view === 'grid') {
+            gridView.style.display = 'grid';
+            listView.style.display = 'none';
+        } else {
+            gridView.style.display = 'none';
+            listView.style.display = 'block';
+        }
+
+        // Save preference to localStorage
+        localStorage.setItem('employeeView', view);
+    }
+
+    // Load saved view preference
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedView = localStorage.getItem('employeeView') || 'grid';
+        switchView(savedView);
+    });
+</script>

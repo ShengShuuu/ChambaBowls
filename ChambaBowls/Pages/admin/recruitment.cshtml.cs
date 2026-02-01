@@ -3,9 +3,11 @@ using ChambaBowls.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ChambaBowls.Pages.admin
 {
+    [Authorize(Roles = "Admin")]
     public class recruitmentModel : PageModel
     {
         private readonly ChambaBowlsContext _context;

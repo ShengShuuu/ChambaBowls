@@ -1,10 +1,12 @@
-using ChambaBowls.Data;
+﻿using ChambaBowls.Data;
 using ChambaBowls.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ChambaBowls.Pages.admin
 {
+    [Authorize(Roles = "Admin")] // ✅ Only Admins can access this page
     public class employeeModel : PageModel
     {
         private readonly ChambaBowlsContext _context;

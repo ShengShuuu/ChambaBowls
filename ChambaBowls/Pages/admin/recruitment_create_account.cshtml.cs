@@ -1,23 +1,28 @@
 ﻿using ChambaBowls.Data;
 using ChambaBowls.Models;
-using ChambaBowls.Services; // Import EmailSender
+using ChambaBowls.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Cryptography;
-using System.Text;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ChambaBowls.Pages.admin
 {
+    [Authorize(Roles = "Admin")]
     public class recruitment_create_accountModel : PageModel
     {
         private readonly ChambaBowlsContext _context;
         private readonly EmailSender _emailSender;
+        private readonly PasswordHasher<UserAccount> _passwordHasher;
 
-        public recruitment_create_accountModel(ChambaBowlsContext context, EmailSender emailSender)
+        public recruitment_create_accountModel(
+            ChambaBowlsContext context,
+            EmailSender emailSender)
         {
             _context = context;
             _emailSender = emailSender;
+            _passwordHasher = new PasswordHasher<UserAccount>();
         }
 
         [BindProperty]
@@ -29,20 +34,18 @@ namespace ChambaBowls.Pages.admin
         {
             ApplicationId = id;
 
-            if (id.HasValue)
-            {
-                var app = await _context.JobApplications
-                    .Include(a => a.RecruitmentPost)
-                    .FirstOrDefaultAsync(a => a.Id == id.Value);
+            if (!id.HasValue) return;
 
-                if (app != null)
-                {
-                    Input.FullName = app.FullName;
-                    Input.Email = app.Email;
-                    Input.JobTitle = app.RecruitmentPost?.JobTitle ?? "Employee";
-                    Input.SystemRole = "Employee";
-                }
-            }
+            var app = await _context.JobApplications
+                .Include(a => a.RecruitmentPost)
+                .FirstOrDefaultAsync(a => a.Id == id.Value);
+
+            if (app == null) return;
+
+            Input.FullName = app.FullName;
+            Input.Email = app.Email;
+            Input.JobTitle = app.RecruitmentPost?.JobTitle ?? "Employee";
+            Input.SystemRole = "Employee";
         }
 
         public async Task<IActionResult> OnPostAsync(int? id)
@@ -51,18 +54,22 @@ namespace ChambaBowls.Pages.admin
                 return Page();
 
             // Ensure email is unique
-            var existing = await _context.Users.FirstOrDefaultAsync(u => u.Email == Input.Email);
-            if (existing != null)
+            var emailExists = await _context.Users
+                .AnyAsync(u => u.Email == Input.Email);
+
+            if (emailExists)
             {
-                ModelState.AddModelError("Input.Email", "An account with this email already exists.");
+                ModelState.AddModelError("Input.Email",
+                    "An account with this email already exists.");
                 return Page();
             }
 
-            // Store plain password temporarily for email
+            // Store plain password for email
             var plainPassword = Input.PasswordHash;
 
-            // Hash password before saving
-            Input.PasswordHash = HashPassword(Input.PasswordHash);
+            // Secure password hashing
+            Input.PasswordHash = _passwordHasher
+                .HashPassword(Input, plainPassword);
 
             _context.Users.Add(Input);
             await _context.SaveChangesAsync();
@@ -90,29 +97,38 @@ namespace ChambaBowls.Pages.admin
 
                     await _context.SaveChangesAsync();
 
-                    // ✅ Send account email using EmailSender service
+                    // Prepare email
                     var subject = "Your New ChambaBowls Account";
                     var body = $@"
                         <p>Hi {Input.FullName},</p>
                         <p>Your employee account has been created successfully.</p>
-                        <p><strong>Email:</strong> {Input.Email}<br/>
-                        <strong>Password:</strong> {plainPassword}</p>
-                        <p>Please <a href='https://localhost:7009/login'>login here</a> and change your password immediately to keep your account secure.</p>
+                        <p>
+                            <strong>Email:</strong> {Input.Email}<br/>
+                            <strong>Password:</strong> {plainPassword}
+                        </p>
+                        <p>
+                            Please <a href='https://localhost:7009/login'>
+                            login here</a> and change your password immediately.
+                        </p>
                         <p>Thank you!</p>";
 
-                    await _emailSender.SendEmailAsync(Input.Email, subject, body);
+                    try
+                    {
+                        await _emailSender.SendEmailAsync(
+                            Input.Email, subject, body);
+
+                        TempData["SuccessMessage"] =
+                            "Employee account created successfully and email sent.";
+                    }
+                    catch
+                    {
+                        TempData["WarningMessage"] =
+                            $"Account created successfully but failed to send email to {Input.Email}. Please notify the employee manually.";
+                    }
                 }
             }
 
-            TempData["SuccessMessage"] = "Employee account created successfully and email sent.";
             return RedirectToPage("/admin/recruitment");
-        }
-
-        private string HashPassword(string password)
-        {
-            using var sha256 = SHA256.Create();
-            var bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
-            return Convert.ToBase64String(bytes);
         }
     }
 }

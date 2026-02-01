@@ -71,7 +71,16 @@ namespace ChambaBowls.Models
         public string? PreExistingConditions { get; set; }
         public string? VaccinationStatus { get; set; }
 
-       
+        // Security 
+        public int FailedLoginAttempts { get; set; } = 0;
+        public DateTime? LockoutEnd { get; set; }
+        public bool IsTwoFactorEnabled { get; set; } = true;
+        public string? TwoFactorCode { get; set; }
+        public DateTime? TwoFactorExpiry { get; set; }
+
+        public DateTime? TwoFactorResendAvailableAt { get; set; }
+
+
 
         // Navigation property
         public ICollection<AttendanceLog> AttendanceLogs { get; set; } = new List<AttendanceLog>();
